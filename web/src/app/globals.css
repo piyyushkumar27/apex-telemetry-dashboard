@@ -217,3 +217,29 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
     animation: apexShimmer 1.6s linear infinite;
   }
 }
+
+/* Clean editorial polish */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.session-picker, .timing-card, .glass {
+  border-color: color-mix(in srgb, var(--line-strong), transparent 22%);
+  backdrop-filter: blur(12px);
+}
+.select-pill {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.select-pill:hover {
+  border-color: color-mix(in srgb, var(--accent), transparent 45%);
+  background: var(--bg-2);
+}
+.main-tabs {
+  gap: var(--space-3);
+}
+.main-tabs button {
+  transition: color 0.18s ease;
+}
+.main-tabs button:hover {
+  color: var(--text-1);
+}
