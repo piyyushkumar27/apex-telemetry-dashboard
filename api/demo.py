@@ -108,9 +108,14 @@ def _build_telemetry(driver: str, lap_seconds: float, track_len: float, seed: in
     if dist[-1] > 0:
         dist = dist * (track_len / dist[-1])
 
-    phase = {"VER": 0.0, "LEC": 0.02, "NOR": -0.02, "HAM": 0.04}.get(driver, 0.0)
+    phase = {"VER": 0.0, "LEC": 0.055, "NOR": -0.05, "HAM": -0.095}.get(driver, 0.0)
     bias = {"VER": 1.0, "LEC": 1.012, "NOR": 0.992, "HAM": 0.985}.get(driver, 0.99)
-    raw = 195 + 92 * np.sin(3 * t + phase + p2 * 0.5) + 34 * np.cos(6 * t - p3)
+    # Slight racing-line shift so both driver markers are clearly visible on the map
+    t_drv = t + phase
+    r = 1.0 + a2 * np.sin(2 * t_drv + p2) + a3 * np.cos(3 * t_drv - p3) + a5 * np.sin(5 * t_drv + p2)
+    x = r * np.cos(t_drv) * 620.0
+    y = r * np.sin(t_drv) * 430.0
+    raw = 195 + 92 * np.sin(3 * t_drv + p2 * 0.5) + 34 * np.cos(6 * t_drv - p3)
     speed = np.clip(raw * bias, 68.0, 326.0)
 
     throttle = np.clip((speed - 85.0) / 145.0 * 100.0, 0.0, 100.0)
