@@ -114,6 +114,9 @@ def align_traces(traces:list[dict],points:int=600)->list[dict]:
         trace["distance"]=axis
     return traces
 
+@app.get("/")
+def root():return {"name":"Apex Telemetry API","status":"ok","docs":"/docs","health":"/health"}
+
 @app.get("/health")
 def health():return {"status":"ok","source":"OpenF1 historical data","official_affiliation":False}
 
