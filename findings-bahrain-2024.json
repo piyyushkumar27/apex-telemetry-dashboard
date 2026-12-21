@@ -1,0 +1,2579 @@
+{
+  "metadata": {
+    "event": "Bahrain Grand Prix",
+    "year": 2024,
+    "qualifying_session": "Qualifying",
+    "race_session": "Race",
+    "source": "OpenF1 historical API",
+    "drivers": [
+      "VER",
+      "SAR"
+    ],
+    "data_laps": 892,
+    "fuel_burn_benefit_s_per_lap": 0.03,
+    "pit_loss_s_per_stop": 22.0,
+    "excluded_laps": {
+      "missing/invalid lap time": 0,
+      "not accurate": 0,
+      "deleted": 0,
+      "pit-out lap": 43,
+      "pit-in lap": 42,
+      "safety-car/red-flag status": 0,
+      "missing tyre age": 0,
+      "missing compound": 0,
+      "more than 7% slower than driver median": 11,
+      "total": 1129,
+      "used": 1033,
+      "excluded": 96,
+      "eligible_stints": 47,
+      "stints_excluded_too_few_laps": 15,
+      "stints_excluded_insufficient_age_range": 0
+    },
+    "known_limitations": [
+      "Each qualifying telemetry distance trace is independently rescaled to a shared normalized lap fraction; no GPS nearest-line map matching is performed, and segment-count sensitivity is only a binning check.",
+      "Fuel burn is approximated at 0.030 s/lap and is not measured; a 0.02/0.03/0.04/0.06 sensitivity is reported.",
+      "Negative tyre-age slopes are likely confounded by track evolution, fuel and pace management and excluded from degradation comparisons; the 12-lap minimum and lap-number control do not eliminate residual confounding.",
+      "Race-condition filtering joins recorded status/control events and weather to laps; missing status/weather makes the race ineligible. Strategy assumes equal compound baseline pace, fixed pit loss, linear wear and no traffic/undercut."
+    ],
+    "minimums": {
+      "laps_per_stint": 12,
+      "stints_per_comparison_group": 3,
+      "validation_races_for_conclusive_agreement": 8
+    }
+  },
+  "qualifying_gap": {
+    "available": true,
+    "driver1": "VER",
+    "driver2": "SAR",
+    "convention": "positive = Driver 1 lost time to Driver 2",
+    "official_gap_s": -1.590999999999994,
+    "segment_gap_s": -1.9210000000000065,
+    "residual_s": 0.3300000000000125,
+    "segments": [
+      {
+        "segment": 1,
+        "start_m": 0.0,
+        "end_m": 0.0,
+        "delta_s": -0.10192908834069137,
+        "cumulative_s": -0.10192908834069137,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 2,
+        "start_m": 0.0,
+        "end_m": 0.1,
+        "delta_s": -0.059194692340362565,
+        "cumulative_s": -0.16112378068105393,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 3,
+        "start_m": 0.1,
+        "end_m": 0.1,
+        "delta_s": 0.12907520756518398,
+        "cumulative_s": -0.03204857311586995,
+        "phase": "cornering"
+      },
+      {
+        "segment": 4,
+        "start_m": 0.1,
+        "end_m": 0.2,
+        "delta_s": -0.26937185260359886,
+        "cumulative_s": -0.3014204257194688,
+        "phase": "braking"
+      },
+      {
+        "segment": 5,
+        "start_m": 0.2,
+        "end_m": 0.2,
+        "delta_s": -0.11301278461263387,
+        "cumulative_s": -0.4144332103321027,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 6,
+        "start_m": 0.2,
+        "end_m": 0.2,
+        "delta_s": -0.03870701419409528,
+        "cumulative_s": -0.45314022452619795,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 7,
+        "start_m": 0.2,
+        "end_m": 0.3,
+        "delta_s": 0.169382987589902,
+        "cumulative_s": -0.28375723693629595,
+        "phase": "braking"
+      },
+      {
+        "segment": 8,
+        "start_m": 0.3,
+        "end_m": 0.3,
+        "delta_s": -0.25195209471042546,
+        "cumulative_s": -0.5357093316467214,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 9,
+        "start_m": 0.3,
+        "end_m": 0.4,
+        "delta_s": -0.1384779480467735,
+        "cumulative_s": -0.6741872796934949,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 10,
+        "start_m": 0.4,
+        "end_m": 0.4,
+        "delta_s": -0.147820753701712,
+        "cumulative_s": -0.8220080333952069,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 11,
+        "start_m": 0.4,
+        "end_m": 0.4,
+        "delta_s": -0.058750308704567544,
+        "cumulative_s": -0.8807583420997744,
+        "phase": "braking"
+      },
+      {
+        "segment": 12,
+        "start_m": 0.4,
+        "end_m": 0.5,
+        "delta_s": -0.05336563755476931,
+        "cumulative_s": -0.9341239796545437,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 13,
+        "start_m": 0.5,
+        "end_m": 0.5,
+        "delta_s": -0.09889590400810988,
+        "cumulative_s": -1.0330198836626536,
+        "phase": "braking"
+      },
+      {
+        "segment": 14,
+        "start_m": 0.5,
+        "end_m": 0.6,
+        "delta_s": -0.11246392793155735,
+        "cumulative_s": -1.145483811594211,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 15,
+        "start_m": 0.6,
+        "end_m": 0.6,
+        "delta_s": -0.03040522655675204,
+        "cumulative_s": -1.175889038150963,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 16,
+        "start_m": 0.6,
+        "end_m": 0.6,
+        "delta_s": -0.19586589416691425,
+        "cumulative_s": -1.3717549323178773,
+        "phase": "braking"
+      },
+      {
+        "segment": 17,
+        "start_m": 0.6,
+        "end_m": 0.7,
+        "delta_s": -0.13991615079964959,
+        "cumulative_s": -1.5116710831175268,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 18,
+        "start_m": 0.7,
+        "end_m": 0.7,
+        "delta_s": -0.032757189866565284,
+        "cumulative_s": -1.5444282729840921,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 19,
+        "start_m": 0.7,
+        "end_m": 0.8,
+        "delta_s": -0.1152528686869374,
+        "cumulative_s": -1.6596811416710295,
+        "phase": "braking"
+      },
+      {
+        "segment": 20,
+        "start_m": 0.8,
+        "end_m": 0.8,
+        "delta_s": -0.07898870505161426,
+        "cumulative_s": -1.7386698467226438,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 21,
+        "start_m": 0.8,
+        "end_m": 0.8,
+        "delta_s": -0.001460192303227359,
+        "cumulative_s": -1.7401300390258712,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 22,
+        "start_m": 0.8,
+        "end_m": 0.9,
+        "delta_s": 0.005313942073186695,
+        "cumulative_s": -1.7348160969526845,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 23,
+        "start_m": 0.9,
+        "end_m": 0.9,
+        "delta_s": -0.16013654400801158,
+        "cumulative_s": -1.894952640960696,
+        "phase": "braking"
+      },
+      {
+        "segment": 24,
+        "start_m": 0.9,
+        "end_m": 1.0,
+        "delta_s": -0.017287991239484768,
+        "cumulative_s": -1.9122406322001808,
+        "phase": "acceleration"
+      },
+      {
+        "segment": 25,
+        "start_m": 1.0,
+        "end_m": 1.0,
+        "delta_s": -0.008759367799825668,
+        "cumulative_s": -1.9210000000000065,
+        "phase": "acceleration"
+      }
+    ],
+    "phases": [
+      {
+        "phase": "acceleration",
+        "delta_s": -1.321184822976953,
+        "absolute_contribution_s": 1.321184822976953,
+        "share_of_absolute_segment_gap_pct": 60.62843637610527,
+        "share_of_net_signed_gap_pct": 68.77588875465635
+      },
+      {
+        "phase": "braking",
+        "delta_s": -0.7288903845882375,
+        "absolute_contribution_s": 0.7288903845882375,
+        "share_of_absolute_segment_gap_pct": 33.44837417038187,
+        "share_of_net_signed_gap_pct": 37.94327873962702
+      },
+      {
+        "phase": "cornering",
+        "delta_s": 0.12907520756518398,
+        "absolute_contribution_s": 0.12907520756518398,
+        "share_of_absolute_segment_gap_pct": 5.923189453512857,
+        "share_of_net_signed_gap_pct": -6.71916749428337
+      }
+    ],
+    "largest_phase": "acceleration",
+    "method": "equal-distance mini-sectors",
+    "sample_laps": {
+      "driver1": 1,
+      "driver2": 1
+    },
+    "telemetry_samples": {
+      "driver1": 344,
+      "driver2": 346
+    },
+    "phase_thresholds": {
+      "brake_active": "Brake > 0, OR throttle <= 10% and longitudinal acceleration <= -1.5 km/h/s",
+      "acceleration": "throttle >= 70% and longitudinal acceleration >= +1.5 km/h/s",
+      "cornering": "remaining samples with finite channels; unknown if the needed channels are absent"
+    },
+    "alignment": "each driver's cumulative distance rescaled independently to the shared normalized lap fraction [0,1]",
+    "sensitivity": {
+      "segment_counts": [
+        {
+          "segments": 15,
+          "available": true,
+          "largest_phase": "acceleration",
+          "net_gap_s": -1.9210000000000065,
+          "phase_shares": [
+            {
+              "phase": "acceleration",
+              "delta_s": -2.338112233700687,
+              "absolute_contribution_s": 2.338112233700687,
+              "share_of_absolute_segment_gap_pct": 84.86104349624601,
+              "share_of_net_signed_gap_pct": 121.71328650185731
+            },
+            {
+              "phase": "braking",
+              "delta_s": 0.4171122337006805,
+              "absolute_contribution_s": 0.4171122337006805,
+              "share_of_absolute_segment_gap_pct": 15.13895650375399,
+              "share_of_net_signed_gap_pct": -21.713286501857322
+            }
+          ]
+        },
+        {
+          "segments": 25,
+          "available": true,
+          "largest_phase": "acceleration",
+          "net_gap_s": -1.9210000000000065,
+          "phase_shares": [
+            {
+              "phase": "acceleration",
+              "delta_s": -1.321184822976953,
+              "absolute_contribution_s": 1.321184822976953,
+              "share_of_absolute_segment_gap_pct": 60.62843637610527,
+              "share_of_net_signed_gap_pct": 68.77588875465635
+            },
+            {
+              "phase": "braking",
+              "delta_s": -0.7288903845882375,
+              "absolute_contribution_s": 0.7288903845882375,
+              "share_of_absolute_segment_gap_pct": 33.44837417038187,
+              "share_of_net_signed_gap_pct": 37.94327873962702
+            },
+            {
+              "phase": "cornering",
+              "delta_s": 0.12907520756518398,
+              "absolute_contribution_s": 0.12907520756518398,
+              "share_of_absolute_segment_gap_pct": 5.923189453512857,
+              "share_of_net_signed_gap_pct": -6.71916749428337
+            }
+          ]
+        },
+        {
+          "segments": 40,
+          "available": true,
+          "largest_phase": "acceleration",
+          "net_gap_s": -1.9210000000000065,
+          "phase_shares": [
+            {
+              "phase": "acceleration",
+              "delta_s": -1.6462653709969706,
+              "absolute_contribution_s": 1.6462653709969706,
+              "share_of_absolute_segment_gap_pct": 85.69835351363692,
+              "share_of_net_signed_gap_pct": 85.69835351363692
+            },
+            {
+              "phase": "braking",
+              "delta_s": -0.24858598578211133,
+              "absolute_contribution_s": 0.24858598578211133,
+              "share_of_absolute_segment_gap_pct": 12.940446943368583,
+              "share_of_net_signed_gap_pct": 12.940446943368583
+            },
+            {
+              "phase": "cornering",
+              "delta_s": -0.026148643220924583,
+              "absolute_contribution_s": 0.026148643220924583,
+              "share_of_absolute_segment_gap_pct": 1.3611995429945078,
+              "share_of_net_signed_gap_pct": 1.3611995429945078
+            }
+          ]
+        }
+      ],
+      "stable": true,
+      "interpretation": "phase stability means the largest absolute phase remains the same at 15, 25 and 40 bins; phase shares may still vary with binning."
+    }
+  },
+  "tyres": {
+    "available": true,
+    "method": "OLS per driver/stint, 12 clean-lap minimum, t-based 95% slope CI; negative estimates tagged likely confounded and excluded from degradation comparisons; stint-level percentile bootstrap (2,000 resamples).",
+    "fuel_burn_benefit_s_per_lap": 0.03,
+    "fuel_sensitivity": [
+      {
+        "fuel_burn_benefit_s_per_lap": 0.02,
+        "comparison": {
+          "group_a": "HARD",
+          "group_b": "SOFT",
+          "available": true,
+          "difference": 0.0020269456632852068,
+          "ci95_low": -0.03697355279594136,
+          "ci95_high": 0.03646325561863964,
+          "n_a": 34,
+          "n_b": 9,
+          "bootstrap_replicates": 2000,
+          "statistically_meaningful": false,
+          "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+        }
+      },
+      {
+        "fuel_burn_benefit_s_per_lap": 0.03,
+        "comparison": {
+          "group_a": "HARD",
+          "group_b": "SOFT",
+          "available": true,
+          "difference": 0.0020269456632854427,
+          "ci95_low": -0.036973552795940966,
+          "ci95_high": 0.036463255618639924,
+          "n_a": 34,
+          "n_b": 9,
+          "bootstrap_replicates": 2000,
+          "statistically_meaningful": false,
+          "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+        }
+      },
+      {
+        "fuel_burn_benefit_s_per_lap": 0.04,
+        "comparison": {
+          "group_a": "HARD",
+          "group_b": "SOFT",
+          "available": true,
+          "difference": 0.012135263022185358,
+          "ci95_low": -0.026079956314262548,
+          "ci95_high": 0.049137821571929176,
+          "n_a": 34,
+          "n_b": 10,
+          "bootstrap_replicates": 2000,
+          "statistically_meaningful": false,
+          "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+        }
+      },
+      {
+        "fuel_burn_benefit_s_per_lap": 0.06,
+        "comparison": {
+          "group_a": "HARD",
+          "group_b": "SOFT",
+          "available": true,
+          "difference": 0.030479532518529362,
+          "ci95_low": -0.008896444713983691,
+          "ci95_high": 0.07067751336935177,
+          "n_a": 34,
+          "n_b": 12,
+          "bootstrap_replicates": 2000,
+          "statistically_meaningful": false,
+          "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+        }
+      }
+    ],
+    "track_evolution_control": {
+      "available": true,
+      "method": "pooled OLS with tyre age + global lap number, driver and compound fixed effects; fuel correction held at 0.030 s/age-lap",
+      "lap_count": 1033,
+      "design_rank": 23,
+      "tyre_age_slope_s_per_lap": 0.1694360543949409,
+      "standard_error": 0.004679364041876222,
+      "ci95_low": 0.16026450087286348,
+      "ci95_high": 0.1786076079170183,
+      "lap_number_slope_s_per_lap": -0.08001554618219757,
+      "r_squared": 0.7606137658661982,
+      "interpretation": "lap number is a coarse track-evolution proxy; control estimate is associational, not causal"
+    },
+    "minimum_laps_per_stint": 12,
+    "stints": [
+      {
+        "driver": "ALB",
+        "team": "Williams",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 14,
+        "slope_s_per_lap": -0.026704733727810882,
+        "standard_error": 0.1044356254353157,
+        "ci95_low": -0.2542699615513638,
+        "ci95_high": 0.20086049409574203,
+        "r_squared": 0.005419234821854801,
+        "intercept": 99.66427396449703,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "ALB",
+        "team": "Williams",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 19,
+        "slope_s_per_lap": 0.0938169794459339,
+        "standard_error": 0.02007973764313119,
+        "ci95_low": 0.051448733018927086,
+        "ci95_high": 0.1361852258729407,
+        "r_squared": 0.5621902626831368,
+        "intercept": 97.41962931188561,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "ALB",
+        "team": "Williams",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 19,
+        "slope_s_per_lap": 0.09520175438596501,
+        "standard_error": 0.019981631775770912,
+        "ci95_low": 0.05304051133908839,
+        "ci95_high": 0.13736299743284164,
+        "r_squared": 0.5717896213969288,
+        "intercept": 95.6050350877193,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "ALO",
+        "team": "Aston Martin",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 14,
+        "slope_s_per_lap": 0.033721893491124,
+        "standard_error": 0.08237581451529472,
+        "ci95_low": -0.14577500633770316,
+        "ci95_high": 0.21321879331995117,
+        "r_squared": 0.013772735888638143,
+        "intercept": 98.82880473372781,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "ALO",
+        "team": "Aston Martin",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 24,
+        "slope_s_per_lap": 0.07526516415261726,
+        "standard_error": 0.018524713602362523,
+        "ci95_low": 0.03684490814131739,
+        "ci95_high": 0.11368542016391714,
+        "r_squared": 0.4286848195116906,
+        "intercept": 96.79288273291927,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "ALO",
+        "team": "Aston Martin",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 15,
+        "slope_s_per_lap": 0.05346428571428541,
+        "standard_error": 0.02092302246131768,
+        "ci95_low": 0.008270557197839215,
+        "ci95_high": 0.0986580142307316,
+        "r_squared": 0.334339726181595,
+        "intercept": 94.7746857142857,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "BOT",
+        "team": "Kick Sauber",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 16,
+        "slope_s_per_lap": 0.1882942932396837,
+        "standard_error": 0.03313554078735051,
+        "ci95_low": 0.11721855825081685,
+        "ci95_high": 0.25937002822855054,
+        "r_squared": 0.6975676822537944,
+        "intercept": 96.73873011413521,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "BOT",
+        "team": "Kick Sauber",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 25,
+        "slope_s_per_lap": 0.0473884615384613,
+        "standard_error": 0.01857772678970749,
+        "ci95_low": 0.008951144810556505,
+        "ci95_high": 0.0858257782663661,
+        "r_squared": 0.22051573830138171,
+        "intercept": 96.78099,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "GAS",
+        "team": "Alpine",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 17,
+        "slope_s_per_lap": 0.13465933001107425,
+        "standard_error": 0.01997877279087026,
+        "ci95_low": 0.09208456519372973,
+        "ci95_high": 0.17723409482841876,
+        "r_squared": 0.7517757149445493,
+        "intercept": 97.19685077519378,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "GAS",
+        "team": "Alpine",
+        "stint": 4,
+        "compound": "SOFT",
+        "laps": 12,
+        "slope_s_per_lap": 0.111139860139859,
+        "standard_error": 0.01580269966307685,
+        "ci95_low": 0.07593144529052379,
+        "ci95_high": 0.14634827498919423,
+        "r_squared": 0.8318271217694853,
+        "intercept": 94.91509090909092,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "HAM",
+        "team": "Mercedes",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 19,
+        "slope_s_per_lap": 0.07345924932975854,
+        "standard_error": 0.027964649014045505,
+        "ci95_low": 0.014453839910122529,
+        "ci95_high": 0.13246465874939456,
+        "r_squared": 0.288714814255695,
+        "intercept": 96.54390965147452,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "HAM",
+        "team": "Mercedes",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 23,
+        "slope_s_per_lap": 0.06815810276679844,
+        "standard_error": 0.009838523951043412,
+        "ci95_low": 0.04769397294862814,
+        "ci95_high": 0.08862223258496874,
+        "r_squared": 0.6956199266271603,
+        "intercept": 94.92653754940709,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "HUL",
+        "team": "Haas F1 Team",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 17,
+        "slope_s_per_lap": 0.12096525470653399,
+        "standard_error": 0.030663594518305554,
+        "ci95_low": 0.05562113478802487,
+        "ci95_high": 0.1863093746250431,
+        "r_squared": 0.5092000355325268,
+        "intercept": 97.13507945736434,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "HUL",
+        "team": "Haas F1 Team",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 19,
+        "slope_s_per_lap": 0.12917354781054488,
+        "standard_error": 0.033955789056061815,
+        "ci95_low": 0.05752683290225445,
+        "ci95_high": 0.2008202627188353,
+        "r_squared": 0.4598321499842226,
+        "intercept": 96.10104486148347,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "HUL",
+        "team": "Haas F1 Team",
+        "stint": 4,
+        "compound": "SOFT",
+        "laps": 14,
+        "slope_s_per_lap": 0.06949890109890072,
+        "standard_error": 0.020879495427525416,
+        "ci95_low": 0.024002480562322848,
+        "ci95_high": 0.1149953216354786,
+        "r_squared": 0.48005559739338544,
+        "intercept": 95.09740219780221,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "LEC",
+        "team": "Ferrari",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 21,
+        "slope_s_per_lap": 0.07588940397350982,
+        "standard_error": 0.02036638725507837,
+        "ci95_low": 0.03326255544863079,
+        "ci95_high": 0.11851625249838885,
+        "r_squared": 0.4222224666880896,
+        "intercept": 96.49769801324503,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "LEC",
+        "team": "Ferrari",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 22,
+        "slope_s_per_lap": 0.08929361942405407,
+        "standard_error": 0.0075007650649076205,
+        "ci95_low": 0.07364702349865677,
+        "ci95_high": 0.10494021534945137,
+        "r_squared": 0.8763291050854295,
+        "intercept": 94.51025974025976,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "MAG",
+        "team": "Haas F1 Team",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 19,
+        "slope_s_per_lap": 0.10031644325290459,
+        "standard_error": 0.023677615755262615,
+        "ci95_low": 0.050356674009300474,
+        "ci95_high": 0.15027621249650872,
+        "r_squared": 0.5135930653378407,
+        "intercept": 97.36845049151027,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "MAG",
+        "team": "Haas F1 Team",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 23,
+        "slope_s_per_lap": 0.11689822134387344,
+        "standard_error": 0.007008576019493579,
+        "ci95_low": 0.10232038322332679,
+        "ci95_high": 0.1314760594644201,
+        "r_squared": 0.9298126996049303,
+        "intercept": 95.42865612648221,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "NOR",
+        "team": "McLaren",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 12,
+        "slope_s_per_lap": -0.004862829478214899,
+        "standard_error": 0.12706326481856892,
+        "ci95_low": -0.2879597834939865,
+        "ci95_high": 0.27823412453755664,
+        "r_squared": 0.00014644496896298875,
+        "intercept": 98.73707261968802,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "NOR",
+        "team": "McLaren",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 18,
+        "slope_s_per_lap": 0.10461742591773564,
+        "standard_error": 0.026705669598114032,
+        "ci95_low": 0.048001406369733886,
+        "ci95_high": 0.1612334454657374,
+        "r_squared": 0.4895714551192215,
+        "intercept": 96.16037793011942,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "NOR",
+        "team": "McLaren",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 23,
+        "slope_s_per_lap": 0.09100691699604718,
+        "standard_error": 0.007550069490115093,
+        "ci95_low": 0.07530277245660778,
+        "ci95_high": 0.10671106153548658,
+        "r_squared": 0.8737174361067475,
+        "intercept": 94.76452569169962,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "OCO",
+        "team": "Alpine",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 18,
+        "slope_s_per_lap": 0.13919836355594858,
+        "standard_error": 0.02817280596439359,
+        "ci95_low": 0.07947201491143416,
+        "ci95_high": 0.198924712200463,
+        "r_squared": 0.6040805792845063,
+        "intercept": 97.36693785935428,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "OCO",
+        "team": "Alpine",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 25,
+        "slope_s_per_lap": 0.08892615384615375,
+        "standard_error": 0.014012570408642587,
+        "ci95_low": 0.05993414567067224,
+        "ci95_high": 0.11791816202163527,
+        "r_squared": 0.6365008383299402,
+        "intercept": 96.29132,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "PER",
+        "team": "Red Bull Racing",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 22,
+        "slope_s_per_lap": 0.08169945902624695,
+        "standard_error": 0.021087860501586068,
+        "ci95_low": 0.037710182019938414,
+        "ci95_high": 0.12568873603255548,
+        "r_squared": 0.42873049060135127,
+        "intercept": 95.7716971548788,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "PER",
+        "team": "Red Bull Racing",
+        "stint": 3,
+        "compound": "SOFT",
+        "laps": 20,
+        "slope_s_per_lap": 0.09663609022556366,
+        "standard_error": 0.008187823007382133,
+        "ci95_low": 0.0794334740870538,
+        "ci95_high": 0.11383870636407352,
+        "r_squared": 0.8855668046970957,
+        "intercept": 94.25752105263159,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "PIA",
+        "team": "McLaren",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 20,
+        "slope_s_per_lap": 0.09219388276516517,
+        "standard_error": 0.017563193910513097,
+        "ci95_low": 0.05529361235917716,
+        "ci95_high": 0.1290941531711532,
+        "r_squared": 0.6048714711139689,
+        "intercept": 96.31815453682749,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "PIA",
+        "team": "McLaren",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 22,
+        "slope_s_per_lap": 0.08748108413325784,
+        "standard_error": 0.0054327588802211045,
+        "ci95_low": 0.07614834910911661,
+        "ci95_high": 0.09881381915739906,
+        "r_squared": 0.9283901035578082,
+        "intercept": 94.81528571428572,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "RIC",
+        "team": "RB",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 20,
+        "slope_s_per_lap": 0.11033637491787725,
+        "standard_error": 0.020485523918269907,
+        "ci95_low": 0.06729628916559217,
+        "ci95_high": 0.1533764606701623,
+        "r_squared": 0.6171003189012629,
+        "intercept": 97.0820512446164,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "RIC",
+        "team": "RB",
+        "stint": 3,
+        "compound": "SOFT",
+        "laps": 20,
+        "slope_s_per_lap": 0.15333984962406036,
+        "standard_error": 0.013502659145841187,
+        "ci95_low": 0.12497076275864802,
+        "ci95_high": 0.1817089364894727,
+        "r_squared": 0.8775217585164834,
+        "intercept": 94.82383157894736,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "RUS",
+        "team": "Mercedes",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 18,
+        "slope_s_per_lap": 0.06350309597523227,
+        "standard_error": 0.02974535880098359,
+        "ci95_low": 0.00044293531714705014,
+        "ci95_high": 0.12656325663331747,
+        "r_squared": 0.2217050573333491,
+        "intercept": 96.74641486068111,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "RUS",
+        "team": "Mercedes",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 25,
+        "slope_s_per_lap": 0.0728899999999999,
+        "standard_error": 0.010055543455258966,
+        "ci95_low": 0.0520850805910691,
+        "ci95_high": 0.0936949194089307,
+        "r_squared": 0.6955424878309142,
+        "intercept": 95.13247,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "SAI",
+        "team": "Ferrari",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 13,
+        "slope_s_per_lap": 0.02894080505130207,
+        "standard_error": 0.08261671545922822,
+        "ci95_low": -0.15289858567445924,
+        "ci95_high": 0.21078019577706336,
+        "r_squared": 0.011032519196356061,
+        "intercept": 98.03707576953435,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "SAI",
+        "team": "Ferrari",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 19,
+        "slope_s_per_lap": 0.11352895442359233,
+        "standard_error": 0.02419089077183363,
+        "ci95_low": 0.06248617489502337,
+        "ci95_high": 0.1645717339521613,
+        "r_squared": 0.5643782050584304,
+        "intercept": 95.55215630026811,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "SAI",
+        "team": "Ferrari",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 21,
+        "slope_s_per_lap": 0.054779220779220456,
+        "standard_error": 0.007899268134503002,
+        "ci95_low": 0.03824605257370567,
+        "ci95_high": 0.07131238898473524,
+        "r_squared": 0.716799831796785,
+        "intercept": 94.74909523809524,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "SAR",
+        "team": "Williams",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 16,
+        "slope_s_per_lap": -0.04447708516242346,
+        "standard_error": 0.07586995603674848,
+        "ci95_low": -0.20721814086124896,
+        "ci95_high": 0.11826397053640203,
+        "r_squared": 0.023959232001540043,
+        "intercept": 99.58239754170324,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "SAR",
+        "team": "Williams",
+        "stint": 4,
+        "compound": "SOFT",
+        "laps": 14,
+        "slope_s_per_lap": 0.20574725274725236,
+        "standard_error": 0.0628832158584028,
+        "ci95_low": 0.06872472539179267,
+        "ci95_high": 0.3427697801027121,
+        "r_squared": 0.47148889830620877,
+        "intercept": 94.6286813186813,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "STR",
+        "team": "Aston Martin",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 16,
+        "slope_s_per_lap": 0.1599234416154519,
+        "standard_error": 0.03548034976041461,
+        "ci95_low": 0.08381809137936258,
+        "ci95_high": 0.23602879185154124,
+        "r_squared": 0.5920327520745972,
+        "intercept": 96.77090553116768,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "STR",
+        "team": "Aston Martin",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 29,
+        "slope_s_per_lap": 0.06631871921182254,
+        "standard_error": 0.005389021046256648,
+        "ci95_low": 0.0552604480249039,
+        "ci95_high": 0.07737699039874119,
+        "r_squared": 0.8486921535578977,
+        "intercept": 95.85708128078818,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "TSU",
+        "team": "RB",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 13,
+        "slope_s_per_lap": -0.021202446724545795,
+        "standard_error": 0.11820827637765895,
+        "ci95_low": -0.2813788630317732,
+        "ci95_high": 0.23897396958268158,
+        "r_squared": 0.0029161856788277873,
+        "intercept": 99.46569179163377,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "TSU",
+        "team": "RB",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 18,
+        "slope_s_per_lap": 0.10514705882352926,
+        "standard_error": 0.030170724919438806,
+        "ci95_low": 0.04118512199431899,
+        "ci95_high": 0.1691089956527395,
+        "r_squared": 0.4315296285247936,
+        "intercept": 97.14070588235295,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "TSU",
+        "team": "RB",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 21,
+        "slope_s_per_lap": 0.08267532467532432,
+        "standard_error": 0.02535329427306925,
+        "ci95_low": 0.02961087976179038,
+        "ci95_high": 0.13573976958885825,
+        "r_squared": 0.3588373485153492,
+        "intercept": 96.06757142857144,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "VER",
+        "team": "Red Bull Racing",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 16,
+        "slope_s_per_lap": 0.10342686567164144,
+        "standard_error": 0.03812507640669833,
+        "ci95_low": 0.021648576779273523,
+        "ci95_high": 0.18520515456400938,
+        "r_squared": 0.3445523711147731,
+        "intercept": 96.3260537313433,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "VER",
+        "team": "Red Bull Racing",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 18,
+        "slope_s_per_lap": 0.14681844316674042,
+        "standard_error": 0.030820336574844297,
+        "ci95_low": 0.0814793296280705,
+        "ci95_high": 0.21215755670541034,
+        "r_squared": 0.5864854752987505,
+        "intercept": 94.60195709862893,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "VER",
+        "team": "Red Bull Racing",
+        "stint": 3,
+        "compound": "SOFT",
+        "laps": 19,
+        "slope_s_per_lap": 0.06353157894736854,
+        "standard_error": 0.03297752008109519,
+        "ci95_low": -0.006050988423742312,
+        "ci95_high": 0.1331141463184794,
+        "r_squared": 0.17919787717927327,
+        "intercept": 94.31947368421054,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "ZHO",
+        "team": "Kick Sauber",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 17,
+        "slope_s_per_lap": 0.14754900332225898,
+        "standard_error": 0.030831759059033167,
+        "ci95_low": 0.08184652476745931,
+        "ci95_high": 0.21325148187705867,
+        "r_squared": 0.604243920558671,
+        "intercept": 96.72273255813954,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      },
+      {
+        "driver": "ZHO",
+        "team": "Kick Sauber",
+        "stint": 3,
+        "compound": "HARD",
+        "laps": 27,
+        "slope_s_per_lap": 0.0695708180708179,
+        "standard_error": 0.011838648336897137,
+        "ci95_low": 0.04518320249680979,
+        "ci95_high": 0.093958433644826,
+        "r_squared": 0.5800736278081515,
+        "intercept": 96.27215669515668,
+        "confounded_negative_slope": false,
+        "slope_interpretation": "positive slope retained as candidate degradation"
+      }
+    ],
+    "candidate_degradation_stints": 43,
+    "negative_slope_stints": [
+      {
+        "driver": "ALB",
+        "team": "Williams",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 14,
+        "slope_s_per_lap": -0.026704733727810882,
+        "standard_error": 0.1044356254353157,
+        "ci95_low": -0.2542699615513638,
+        "ci95_high": 0.20086049409574203,
+        "r_squared": 0.005419234821854801,
+        "intercept": 99.66427396449703,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "NOR",
+        "team": "McLaren",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 12,
+        "slope_s_per_lap": -0.004862829478214899,
+        "standard_error": 0.12706326481856892,
+        "ci95_low": -0.2879597834939865,
+        "ci95_high": 0.27823412453755664,
+        "r_squared": 0.00014644496896298875,
+        "intercept": 98.73707261968802,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "SAR",
+        "team": "Williams",
+        "stint": 2,
+        "compound": "HARD",
+        "laps": 16,
+        "slope_s_per_lap": -0.04447708516242346,
+        "standard_error": 0.07586995603674848,
+        "ci95_low": -0.20721814086124896,
+        "ci95_high": 0.11826397053640203,
+        "r_squared": 0.023959232001540043,
+        "intercept": 99.58239754170324,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      },
+      {
+        "driver": "TSU",
+        "team": "RB",
+        "stint": 1,
+        "compound": "SOFT",
+        "laps": 13,
+        "slope_s_per_lap": -0.021202446724545795,
+        "standard_error": 0.11820827637765895,
+        "ci95_low": -0.2813788630317732,
+        "ci95_high": 0.23897396958268158,
+        "r_squared": 0.0029161856788277873,
+        "intercept": 99.46569179163377,
+        "confounded_negative_slope": true,
+        "slope_interpretation": "likely confounded by track evolution, fuel and pace management"
+      }
+    ],
+    "compounds": [
+      {
+        "compound": "HARD",
+        "eligible_stints": 34,
+        "eligible_laps": 695,
+        "mean_slope_s_per_lap": 0.09824728977407123,
+        "conclusive_minimum_stints": 3,
+        "conclusive": true
+      },
+      {
+        "compound": "SOFT",
+        "eligible_stints": 9,
+        "eligible_laps": 142,
+        "mean_slope_s_per_lap": 0.09622034411078578,
+        "conclusive_minimum_stints": 3,
+        "conclusive": true
+      }
+    ],
+    "compound_comparison": {
+      "group_a": "HARD",
+      "group_b": "SOFT",
+      "available": true,
+      "difference": 0.0020269456632854427,
+      "ci95_low": -0.036973552795940966,
+      "ci95_high": 0.036463255618639924,
+      "n_a": 34,
+      "n_b": 9,
+      "bootstrap_replicates": 2000,
+      "statistically_meaningful": false,
+      "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+    },
+    "team_comparison": {
+      "team_a": "Red Bull Racing",
+      "team_b": "Williams",
+      "available": true,
+      "difference": -0.033166174785538224,
+      "ci95_low": -0.10504934441318003,
+      "ci95_high": 0.022435224699054526,
+      "n_a": 5,
+      "n_b": 3,
+      "bootstrap_replicates": 2000,
+      "statistically_meaningful": false,
+      "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+    },
+    "excluded": {
+      "missing/invalid lap time": 0,
+      "not accurate": 0,
+      "deleted": 0,
+      "pit-out lap": 43,
+      "pit-in lap": 42,
+      "safety-car/red-flag status": 0,
+      "missing tyre age": 0,
+      "missing compound": 0,
+      "more than 7% slower than driver median": 11,
+      "total": 1129,
+      "used": 1033,
+      "excluded": 96,
+      "eligible_stints": 47,
+      "stints_excluded_too_few_laps": 15,
+      "stints_excluded_insufficient_age_range": 0
+    },
+    "sample_laps_used": 837,
+    "minimum_conclusive_group_stints": 3
+  },
+  "strategy": {
+    "available": true,
+    "method": "leave-one-race-out after excluding red-flagged, wet/mixed-weather, status-unverified and <90% green-status races; compare predicted stop count with winner or modal field; Wilson 95% interval.",
+    "pit_loss_s_per_stop": 22.0,
+    "agreement_count": 4,
+    "sample_races": 9,
+    "races_requested": 20,
+    "excluded_races": [
+      {
+        "race": "Australian Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 89.8% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.897716894977169,
+          "status_samples": 1095,
+          "critical_status_samples": 57
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Japanese Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "red-flagged race; not mostly green (green status share 23.0% < 90%)",
+        "conditions": {
+          "red_flag": true,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.23044838373305526,
+          "status_samples": 959,
+          "critical_status_samples": 718
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Chinese Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 47.4% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.47352264006139677,
+          "status_samples": 1303,
+          "critical_status_samples": 556
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Monaco Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "red-flagged race; not mostly green (green status share 32.8% < 90%)",
+        "conditions": {
+          "red_flag": true,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.32781717888100864,
+          "status_samples": 1269,
+          "critical_status_samples": 835
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Canadian Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "mixed-weather race; not mostly green (green status share 77.0% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.7703656189865298,
+          "status_samples": 1559,
+          "critical_status_samples": 136
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Spanish Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "mixed-weather race",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 1309,
+          "critical_status_samples": 0
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Austrian Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "mixed-weather race",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9538670284938942,
+          "status_samples": 1474,
+          "critical_status_samples": 47
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "United States Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 85.8% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.8576214405360134,
+          "status_samples": 1194,
+          "critical_status_samples": 38
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Mexico City Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 88.6% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.886415963161934,
+          "status_samples": 1303,
+          "critical_status_samples": 53
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "S\u00e3o Paulo Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "red-flagged race; mixed-weather race; not mostly green (green status share 72.3% < 90%)",
+        "conditions": {
+          "red_flag": true,
+          "safety_car": true,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.7232202262142382,
+          "status_samples": 1503,
+          "critical_status_samples": 172
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Abu Dhabi Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 87.8% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.8779863481228669,
+          "status_samples": 1172,
+          "critical_status_samples": 45
+        },
+        "excluded_from_validation": true
+      }
+    ],
+    "safety_car_races": [
+      {
+        "race": "Saudi Arabian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "VER",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 17,
+        "field_sample_size": 20,
+        "agreement": true,
+        "failure_reasons": [],
+        "race_laps": 50,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9089958158995816,
+          "status_samples": 956,
+          "critical_status_samples": 54
+        },
+        "model": {
+          "available": true,
+          "race_laps": 50,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                25
+              ],
+              "relative_time_s": 61.21575297466957,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06535958829111595
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                16,
+                33
+              ],
+              "relative_time_s": 69.62095861011746,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06535958829111595
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Azerbaijan Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "PIA",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 18,
+        "field_sample_size": 20,
+        "agreement": true,
+        "failure_reasons": [],
+        "race_laps": 51,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9248780487804878,
+          "status_samples": 1025,
+          "critical_status_samples": 31
+        },
+        "model": {
+          "available": true,
+          "race_laps": 51,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                25
+              ],
+              "relative_time_s": 64.43393790641339,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06789430065026142
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                17,
+                34
+              ],
+              "relative_time_s": 71.70087466530666,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06789430065026142
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      }
+    ],
+    "dry_mostly_green_races": 9,
+    "agreement_rate": 0.4444444444444444,
+    "ci95_low": 0.188775429471914,
+    "ci95_high": 0.7333526542559703,
+    "minimum_conclusive_races": 8,
+    "conclusive": true,
+    "takeaway": "agreement 4/9 = 44%; meets the minimum 8-race validation sample",
+    "races": [
+      {
+        "race": "Australian Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 89.8% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.897716894977169,
+          "status_samples": 1095,
+          "critical_status_samples": 57
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Japanese Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "red-flagged race; not mostly green (green status share 23.0% < 90%)",
+        "conditions": {
+          "red_flag": true,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.23044838373305526,
+          "status_samples": 959,
+          "critical_status_samples": 718
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Chinese Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 47.4% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.47352264006139677,
+          "status_samples": 1303,
+          "critical_status_samples": 556
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Monaco Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "red-flagged race; not mostly green (green status share 32.8% < 90%)",
+        "conditions": {
+          "red_flag": true,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.32781717888100864,
+          "status_samples": 1269,
+          "critical_status_samples": 835
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Canadian Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "mixed-weather race; not mostly green (green status share 77.0% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.7703656189865298,
+          "status_samples": 1559,
+          "critical_status_samples": 136
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Spanish Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "mixed-weather race",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 1309,
+          "critical_status_samples": 0
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Austrian Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "mixed-weather race",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9538670284938942,
+          "status_samples": 1474,
+          "critical_status_samples": 47
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "United States Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 85.8% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.8576214405360134,
+          "status_samples": 1194,
+          "critical_status_samples": 38
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Mexico City Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 88.6% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.886415963161934,
+          "status_samples": 1303,
+          "critical_status_samples": 53
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "S\u00e3o Paulo Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "red-flagged race; mixed-weather race; not mostly green (green status share 72.3% < 90%)",
+        "conditions": {
+          "red_flag": true,
+          "safety_car": true,
+          "wet_conditions": true,
+          "mixed_weather": true,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.7232202262142382,
+          "status_samples": 1503,
+          "critical_status_samples": 172
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Abu Dhabi Grand Prix \u00b7 2024",
+        "available": false,
+        "reason": "not mostly green (green status share 87.8% < 90%)",
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.8779863481228669,
+          "status_samples": 1172,
+          "critical_status_samples": 45
+        },
+        "excluded_from_validation": true
+      },
+      {
+        "race": "Bahrain Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "VER",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 17,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 57,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.964133219470538,
+          "status_samples": 1171,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 57,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                28
+              ],
+              "relative_time_s": 57.64716125760244,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.04546831793061536
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                19,
+                38
+              ],
+              "relative_time_s": 67.32524709840568,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.04546831793061536
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Saudi Arabian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "VER",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 17,
+        "field_sample_size": 20,
+        "agreement": true,
+        "failure_reasons": [],
+        "race_laps": 50,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9089958158995816,
+          "status_samples": 956,
+          "critical_status_samples": 54
+        },
+        "model": {
+          "available": true,
+          "race_laps": 50,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                25
+              ],
+              "relative_time_s": 61.21575297466957,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06535958829111595
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                16,
+                33
+              ],
+              "relative_time_s": 69.62095861011746,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06535958829111595
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Emilia Romagna Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "VER",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 16,
+        "field_sample_size": 20,
+        "agreement": true,
+        "failure_reasons": [],
+        "race_laps": 63,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 1238,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 63,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                31
+              ],
+              "relative_time_s": 85.50574482758624,
+              "selected_compound": "MEDIUM",
+              "rate_s_per_lap": 0.06608298109010015
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                21,
+                42
+              ],
+              "relative_time_s": 85.6322780867631,
+              "selected_compound": "MEDIUM",
+              "rate_s_per_lap": 0.06608298109010015
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Hungarian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "PIA",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 16,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 70,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9847383720930233,
+          "status_samples": 1376,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 70,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                35
+              ],
+              "relative_time_s": 82.1867246015245,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.050577079497079416
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                23,
+                46
+              ],
+              "relative_time_s": 83.5512761667161,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.050577079497079416
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Belgian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "HAM",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 13,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 44,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9779326364692218,
+          "status_samples": 861,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 44,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                22
+              ],
+              "relative_time_s": 52.639248275862016,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06631871921182254
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                14,
+                29
+              ],
+              "relative_time_s": 63.961934482758586,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06631871921182254
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Dutch Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 2,
+        "predicted_strategy": "2_stop",
+        "winner": "NOR",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 14,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 72,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 1425,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 72,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                36
+              ],
+              "relative_time_s": 114.20002707774783,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.07317462466487923
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                24,
+                48
+              ],
+              "relative_time_s": 104.58858922252,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.07317462466487923
+            }
+          },
+          "preferred": "2_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Italian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "LEC",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 9,
+        "field_sample_size": 20,
+        "agreement": true,
+        "failure_reasons": [],
+        "race_laps": 53,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 1009,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 53,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                26
+              ],
+              "relative_time_s": 67.7182170087977,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.0676304985337244
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                17,
+                35
+              ],
+              "relative_time_s": 73.89268035190618,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.0676304985337244
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Azerbaijan Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "PIA",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 18,
+        "field_sample_size": 20,
+        "agreement": true,
+        "failure_reasons": [],
+        "race_laps": 51,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": true,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9248780487804878,
+          "status_samples": 1025,
+          "critical_status_samples": 31
+        },
+        "model": {
+          "available": true,
+          "race_laps": 51,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                25
+              ],
+              "relative_time_s": 64.43393790641339,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06789430065026142
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                17,
+                34
+              ],
+              "relative_time_s": 71.70087466530666,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06789430065026142
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Las Vegas Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "RUS",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 15,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 50,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 939,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 50,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                25
+              ],
+              "relative_time_s": 59.697611343889335,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06282935223981556
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                16,
+                33
+              ],
+              "relative_time_s": 68.62910607800771,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06282935223981556
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      }
+    ],
+    "failure_cases": [
+      {
+        "race": "Bahrain Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "VER",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 17,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 57,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.964133219470538,
+          "status_samples": 1171,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 57,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                28
+              ],
+              "relative_time_s": 57.64716125760244,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.04546831793061536
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                19,
+                38
+              ],
+              "relative_time_s": 67.32524709840568,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.04546831793061536
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Hungarian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "PIA",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 16,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 70,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9847383720930233,
+          "status_samples": 1376,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 70,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                35
+              ],
+              "relative_time_s": 82.1867246015245,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.050577079497079416
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                23,
+                46
+              ],
+              "relative_time_s": 83.5512761667161,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.050577079497079416
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Belgian Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "HAM",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 13,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 44,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 0.9779326364692218,
+          "status_samples": 861,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 44,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                22
+              ],
+              "relative_time_s": 52.639248275862016,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06631871921182254
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                14,
+                29
+              ],
+              "relative_time_s": 63.961934482758586,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06631871921182254
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Dutch Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 2,
+        "predicted_strategy": "2_stop",
+        "winner": "NOR",
+        "winner_stops": 1,
+        "modal_field_stops": 1,
+        "modal_field_count": 14,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 72,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 1425,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 72,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                36
+              ],
+              "relative_time_s": 114.20002707774783,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.07317462466487923
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                24,
+                48
+              ],
+              "relative_time_s": 104.58858922252,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.07317462466487923
+            }
+          },
+          "preferred": "2_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      },
+      {
+        "race": "Las Vegas Grand Prix \u00b7 2024",
+        "available": true,
+        "training_races": 8,
+        "predicted_stops": 1,
+        "predicted_strategy": "1_stop",
+        "winner": "RUS",
+        "winner_stops": 2,
+        "modal_field_stops": 2,
+        "modal_field_count": 15,
+        "field_sample_size": 20,
+        "agreement": false,
+        "failure_reasons": [
+          "Traffic and safety-car effects cannot be separated with this simplified model; no causal reason is assigned."
+        ],
+        "race_laps": 50,
+        "conditions": {
+          "red_flag": false,
+          "safety_car": false,
+          "wet_conditions": false,
+          "mixed_weather": false,
+          "status_available": true,
+          "weather_available": true,
+          "green_lap_share": 1.0,
+          "status_samples": 939,
+          "critical_status_samples": 0
+        },
+        "model": {
+          "available": true,
+          "race_laps": 50,
+          "pit_loss_s_per_stop": 22.0,
+          "plans": {
+            "1_stop": {
+              "stops": 1,
+              "pit_laps": [
+                25
+              ],
+              "relative_time_s": 59.697611343889335,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06282935223981556
+            },
+            "2_stop": {
+              "stops": 2,
+              "pit_laps": [
+                16,
+                33
+              ],
+              "relative_time_s": 68.62910607800771,
+              "selected_compound": "HARD",
+              "rate_s_per_lap": 0.06282935223981556
+            }
+          },
+          "preferred": "1_stop",
+          "assumption": "compound baseline pace is assumed equal; use lowest non-negative training-set degradation slope, reset tyre age at each stop, and add fixed pit loss. Output is relative time, not absolute race time."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[theme]
+base="dark"
+primaryColor="#e10600"
+backgroundColor="#090b0f"
+secondaryBackgroundColor="#141820"
+textColor="#f4f6f8"
+font="monospace"
+[client]
+toolbarMode="minimal"
+[server]
+headless=true

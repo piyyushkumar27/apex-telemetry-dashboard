@@ -1,0 +1,4 @@
+
+.live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#f04452;margin-right:8px;box-shadow:0 0 0 0 rgba(240,68,82,.55);animation:live-pulse 1.5s infinite}
+@keyframes live-pulse{70%{box-shadow:0 0 0 9px rgba(240,68,82,0)}100%{box-shadow:0 0 0 0 rgba(240,68,82,0)}}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
