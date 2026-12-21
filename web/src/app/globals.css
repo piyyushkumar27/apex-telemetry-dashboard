@@ -182,3 +182,38 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 *::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:var(--bg-0)}*::-webkit-scrollbar-thumb{background:var(--bg-3);border:2px solid var(--bg-0);border-radius:999px}*::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
 .main-tabs{scrollbar-width:none}.main-tabs::-webkit-scrollbar{display:none}
 .engineer-toolbar .toolbar-btn.primary:hover,.engineer-toolbar .toolbar-btn.primary[aria-pressed=true]{color:var(--bg-0)}
+
+/* Enhanced motion & telemetry glow */
+@keyframes apexPulseGlow {
+  0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--accent), transparent 65%); }
+  50% { box-shadow: 0 0 24px color-mix(in srgb, var(--accent), transparent 28%), 0 0 40px color-mix(in srgb, var(--accent), transparent 72%); }
+}
+@keyframes apexShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .main-tabs button.active:after {
+    animation: apexPulseGlow 2.4s ease-in-out infinite;
+  }
+  .primary-pill {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .primary-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--accent), transparent 45%);
+  }
+  .timing-card, .hud-card {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .timing-card:hover, .hud-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--team, var(--accent)), transparent 32%);
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--team, var(--accent)), transparent 82%);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-2) 25%, color-mix(in srgb, var(--accent), var(--bg-3) 82%) 50%, var(--bg-2) 75%);
+    background-size: 200% 100%;
+    animation: apexShimmer 1.6s linear infinite;
+  }
+}
