@@ -222,7 +222,7 @@ def insights(year:int=Query(...,ge=2023),event:str=Query(...),session:str=Query(
         braking_a=first_brake(slow,lo,hi);braking_b=first_brake(fast,lo,hi);speed_a=minimum_speed(slow,lo,hi);speed_b=minimum_speed(fast,lo,hi)
         brakes=f"; braking {abs(braking_a-braking_b):.0f} m {'earlier' if braking_a<braking_b else 'later'}" if np.isfinite(braking_a) and np.isfinite(braking_b) and braking_a!=braking_b else ""
         speeds=f" and {abs(speed_a-speed_b):.0f} km/h {'slower' if speed_a<speed_b else 'faster'} at the segment minimum" if np.isfinite(speed_a) and np.isfinite(speed_b) and speed_a!=speed_b else ""
-        ins.append(f"{loser} lost {loss:.3f} s to {winner} overall; the largest 1/25-lap sector difference was {r["_gap"]:.3f} s from {lo:.0f} m to {hi:.0f} m{brakes}{speeds}.")
+        ins.append(f"{loser} lost {loss:.3f} s to {winner} overall; the largest 1/25-lap sector difference was {r._gap:.3f} s from {lo:.0f} m to {hi:.0f} m{brakes}{speeds}.")
     if delta.empty:ins.append("A distance-aligned delta insight is unavailable because one telemetry trace is missing.")
     elif not ins:ins.append(f"{winner} was fastest by {loss:.3f} s; sector telemetry is too sparse to localize the difference confidently.")
     return {"insights":ins,"delta":{"distance":serial(delta.Distance.tolist()) if not delta.empty else [],"seconds":serial(delta.Delta.tolist()) if not delta.empty else []},"driver1_sector_wins":n,"convention":"gap to fastest is nonnegative; delta + = Driver 1 behind"}
