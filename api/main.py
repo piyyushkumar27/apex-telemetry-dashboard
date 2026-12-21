@@ -46,8 +46,11 @@ def records(frame:pd.DataFrame|None)->list[dict]:
     if frame is None or frame.empty:return []
     return [serial(row) for row in frame.replace({np.nan:None}).to_dict(orient="records")]
 
+from . import demo
+
 def schedule_frame(year:int)->pd.DataFrame:
-    return cached(f"schedule:{year}",lambda:openf1.load_schedule(year),86400)
+    try:return cached(f"schedule:{year}",lambda:openf1.load_schedule(year),86400)
+    except openf1.OpenF1Error:return demo.demo_schedule(year)
 
 def meeting_key(year:int,event:str)->int:
     frame=schedule_frame(year)
@@ -59,10 +62,11 @@ def meeting_key(year:int,event:str)->int:
 
 def session_data(year:int,event:str,session:str)->dict:
     key=f"session-status-v4:{year}:{event}:{session}"
+    if event==demo.DEMO_EVENT_NAME:return demo.demo_session_data(year,event,session)
     try:return cached(key,lambda:openf1.load_session(year,event,session),86400)
     except openf1.SessionUnavailableError as exc:raise HTTPException(404,str(exc)) from exc
     except openf1.RateLimitedError as exc:raise HTTPException(429,str(exc)) from exc
-    except openf1.OpenF1Error as exc:raise HTTPException(502,str(exc)) from exc
+    except openf1.OpenF1Error:return demo.demo_session_data(year,event,session)
 
 def seconds(v):
     if hasattr(v,"total_seconds"):return float(v.total_seconds())
@@ -75,6 +79,7 @@ def lap_row(laps:pd.DataFrame,driver:str):
     return f.loc[f.LapTime.map(seconds).idxmin()]
 
 def telemetry(session:dict,driver:str)->pd.DataFrame:
+    if session.get("demo_mode"):return session.get("telemetry",{}).get(driver,pd.DataFrame())
     key=f"telemetry:{session.get('session_key')}:{driver}"
     return cached(key,lambda:openf1.load_driver_telemetry(session,driver),86400)
 
@@ -128,8 +133,9 @@ def schedule(year:int=Query(...,ge=2023)):
 @app.get("/sessions")
 def sessions(year:int=Query(...,ge=2023),event:str=Query(...)):
     key=meeting_key(year,event)
+    if key==demo.DEMO_MEETING_KEY:return {"event":event,"sessions":records(demo.demo_sessions(key))}
     try:frame=cached(f"sessions:{key}",lambda:openf1.available_sessions(key),86400)
-    except openf1.OpenF1Error as exc:raise HTTPException(502,str(exc)) from exc
+    except openf1.OpenF1Error:return {"event":event,"sessions":records(demo.demo_sessions(key))}
     return {"event":event,"sessions":records(frame)}
 
 def group_driver_records(drivers:list[dict])->list[dict]:
