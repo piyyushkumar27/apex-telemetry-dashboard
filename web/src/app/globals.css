@@ -69,7 +69,7 @@ body{background:var(--bg-0)}body:before{display:none}
 .app-shell{width:100%;max-width:1640px;padding:var(--space-5) clamp(var(--space-5),3.333vw,var(--space-7)) var(--space-8);overflow:visible}
 .topline{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:var(--space-5);align-items:center;min-height:0;padding:var(--space-5) 0 0;margin:0 0 var(--space-2);overflow:visible}
-.hero-copy-block,.hero .session-picker{z-index:2;min-width:0}.hero-copy-block{min-height:0;overflow:visible}
+.hero-copy-block,.hero .session-picker{z-index:2;min-width:0}.hero .session-picker{z-index:30}.hero-copy-block{min-height:0;overflow:visible}
 .hero-copy-block .circuit-contours,.circuit-contours{display:none}
 .circuit-hero{grid-column:1/-1;position:relative;width:100%;height:clamp(230px,29vw,390px);min-width:0;margin:calc(var(--space-3) * -1) 0 calc(var(--space-2) * -1);overflow:visible;z-index:1;pointer-events:none}
 .circuit-hero svg{display:block;width:100%;height:100%;overflow:visible}
