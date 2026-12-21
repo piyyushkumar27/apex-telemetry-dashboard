@@ -62,7 +62,7 @@ def meeting_key(year:int,event:str)->int:
 
 def session_data(year:int,event:str,session:str)->dict:
     key=f"session-status-v4:{year}:{event}:{session}"
-    if event==demo.DEMO_EVENT_NAME:return demo.demo_session_data(year,event,session)
+    if event.replace(" (Demo)","").strip() in demo.DEMO_EVENT_MAP:return demo.demo_session_data(year,event,session)
     try:return cached(key,lambda:openf1.load_session(year,event,session),86400)
     except openf1.SessionUnavailableError as exc:raise HTTPException(404,str(exc)) from exc
     except openf1.RateLimitedError as exc:raise HTTPException(429,str(exc)) from exc
@@ -133,7 +133,7 @@ def schedule(year:int=Query(...,ge=2023)):
 @app.get("/sessions")
 def sessions(year:int=Query(...,ge=2023),event:str=Query(...)):
     key=meeting_key(year,event)
-    if key==demo.DEMO_MEETING_KEY:return {"event":event,"sessions":records(demo.demo_sessions(key))}
+    if key in demo.DEMO_MEETING_KEYS:return {"event":event,"sessions":records(demo.demo_sessions(key))}
     try:frame=cached(f"sessions:{key}",lambda:openf1.available_sessions(key),86400)
     except openf1.OpenF1Error:return {"event":event,"sessions":records(demo.demo_sessions(key))}
     return {"event":event,"sessions":records(frame)}
