@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+cache/*
+!cache/.gitkeep
+.streamlit/secrets.toml
+web/node_modules/
+web/.next/
+web/.env.local
+web/tsconfig.tsbuildinfo
+cache/api/
