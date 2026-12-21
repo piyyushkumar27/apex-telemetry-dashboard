@@ -1,0 +1,11 @@
+[
+  {"id":"multi-driver","label":"Multi-driver","kind":"analysis"},
+  {"id":"race-pace","label":"Race pace","kind":"analysis"},
+  {"id":"qualifying-race","label":"Qualifying vs race","kind":"analysis"},
+  {"id":"strategy","label":"Strategy simulator","kind":"analysis"},
+  {"id":"sector","label":"Sector analysis","kind":"analysis"},
+  {"id":"weather","label":"Weather","kind":"analysis"},
+  {"id":"results","label":"Results","kind":"analysis"},
+  {"id":"teams","label":"Teams","kind":"analysis"},
+  {"id":"findings","label":"Findings","kind":"findings"}
+]

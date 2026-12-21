@@ -1,1 +1,1 @@
-"""Statistical analysis functions for session findings."""
+"""Apex FastAPI service."""
