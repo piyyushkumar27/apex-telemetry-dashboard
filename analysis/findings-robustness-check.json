@@ -1,0 +1,668 @@
+{
+  "qualifying_pairs": [
+    {
+      "event": "Bahrain Grand Prix 2024 Qualifying",
+      "pair": [
+        "VER",
+        "SAR"
+      ],
+      "available": true,
+      "official_gap_s": -1.590999999999994,
+      "segment_gap_s": -1.9210000000000065,
+      "residual_s": 0.3300000000000125,
+      "largest_phase": "acceleration",
+      "sensitivity_stable": true,
+      "sens_phases": [
+        [
+          15,
+          "acceleration"
+        ],
+        [
+          25,
+          "acceleration"
+        ],
+        [
+          40,
+          "acceleration"
+        ]
+      ],
+      "abs_phase_shares": {
+        "acceleration": 60.62843637610527,
+        "braking": 33.44837417038187,
+        "cornering": 5.923189453512857
+      },
+      "signed_phase_shares": {
+        "acceleration": 68.77588875465635,
+        "braking": 37.94327873962702,
+        "cornering": -6.71916749428337
+      }
+    },
+    {
+      "event": "Saudi Arabian Grand Prix 2024 Qualifying",
+      "pair": [
+        "VER",
+        "PER"
+      ],
+      "available": true,
+      "official_gap_s": -0.33500000000000796,
+      "segment_gap_s": -0.480000000000004,
+      "residual_s": 0.14499999999999602,
+      "largest_phase": "acceleration",
+      "sensitivity_stable": true,
+      "sens_phases": [
+        [
+          15,
+          "acceleration"
+        ],
+        [
+          25,
+          "acceleration"
+        ],
+        [
+          40,
+          "acceleration"
+        ]
+      ],
+      "abs_phase_shares": {
+        "acceleration": 69.79701935636298,
+        "braking": 21.155775637780824,
+        "cornering": 9.047205005856187
+      },
+      "signed_phase_shares": {
+        "acceleration": 176.28163639171626,
+        "braking": -53.43171933349935,
+        "cornering": -22.849917058216924
+      }
+    },
+    {
+      "event": "Australian Grand Prix 2024 Race",
+      "pair": [
+        "VER",
+        "LEC"
+      ],
+      "available": true,
+      "official_gap_s": 3.3019999999999925,
+      "segment_gap_s": 3.1999999999999886,
+      "residual_s": 0.10200000000000387,
+      "largest_phase": "acceleration",
+      "sensitivity_stable": true,
+      "sens_phases": [
+        [
+          15,
+          "acceleration"
+        ],
+        [
+          25,
+          "acceleration"
+        ],
+        [
+          40,
+          "acceleration"
+        ]
+      ],
+      "abs_phase_shares": {
+        "acceleration": 59.940794949635716,
+        "braking": 24.619861741186817,
+        "cornering": 15.439343309177469
+      },
+      "signed_phase_shares": {
+        "acceleration": 59.940794949635716,
+        "braking": 24.619861741186817,
+        "cornering": 15.439343309177469
+      }
+    },
+    {
+      "event": "Japanese Grand Prix 2024 Qualifying",
+      "pair": [
+        "VER",
+        "PER"
+      ],
+      "available": true,
+      "official_gap_s": -0.0660000000000025,
+      "segment_gap_s": -0.32100000000001216,
+      "residual_s": 0.25500000000000966,
+      "largest_phase": "acceleration",
+      "sensitivity_stable": false,
+      "sens_phases": [
+        [
+          15,
+          "braking"
+        ],
+        [
+          25,
+          "acceleration"
+        ],
+        [
+          40,
+          "acceleration"
+        ]
+      ],
+      "abs_phase_shares": {
+        "acceleration": 63.295638905217665,
+        "cornering": 25.004515390545844,
+        "braking": 11.69984570423649
+      },
+      "signed_phase_shares": {
+        "acceleration": 82.63104949451728,
+        "cornering": 32.64283897847334,
+        "braking": -15.27388847299062
+      }
+    },
+    {
+      "event": "Italian Grand Prix 2024 Qualifying",
+      "pair": [
+        "LEC",
+        "PIA"
+      ],
+      "available": true,
+      "official_gap_s": 0.024999999999991473,
+      "segment_gap_s": 0.0799999999999983,
+      "residual_s": -0.05500000000000682,
+      "largest_phase": "braking",
+      "sensitivity_stable": true,
+      "sens_phases": [
+        [
+          15,
+          "braking"
+        ],
+        [
+          25,
+          "braking"
+        ],
+        [
+          40,
+          "braking"
+        ]
+      ],
+      "abs_phase_shares": {
+        "braking": 60.73989899315198,
+        "cornering": 36.081005537794354,
+        "acceleration": 3.1790954690536624
+      },
+      "signed_phase_shares": {
+        "braking": 60.73989899315198,
+        "cornering": 36.081005537794354,
+        "acceleration": 3.1790954690536624
+      }
+    }
+  ],
+  "tyre_races": [
+    {
+      "event": "Bahrain Grand Prix 2024",
+      "eligible_stints": 47,
+      "candidate_stints": 43,
+      "negative_slope_stints": 4,
+      "candidate_laps": 837,
+      "compound_comparison": {
+        "group_a": "HARD",
+        "group_b": "SOFT",
+        "available": true,
+        "difference": 0.0020269456632854427,
+        "ci95_low": -0.036973552795940966,
+        "ci95_high": 0.036463255618639924,
+        "n_a": 34,
+        "n_b": 9,
+        "bootstrap_replicates": 2000,
+        "statistically_meaningful": false,
+        "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+      },
+      "fuel_sensitivity": [
+        {
+          "fuel_burn_benefit_s_per_lap": 0.02,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "SOFT",
+            "available": true,
+            "difference": 0.0020269456632852068,
+            "ci95_low": -0.03697355279594136,
+            "ci95_high": 0.03646325561863964,
+            "n_a": 34,
+            "n_b": 9,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.03,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "SOFT",
+            "available": true,
+            "difference": 0.0020269456632854427,
+            "ci95_low": -0.036973552795940966,
+            "ci95_high": 0.036463255618639924,
+            "n_a": 34,
+            "n_b": 9,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.04,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "SOFT",
+            "available": true,
+            "difference": 0.012135263022185358,
+            "ci95_low": -0.026079956314262548,
+            "ci95_high": 0.049137821571929176,
+            "n_a": 34,
+            "n_b": 10,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.06,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "SOFT",
+            "available": true,
+            "difference": 0.030479532518529362,
+            "ci95_low": -0.008896444713983691,
+            "ci95_high": 0.07067751336935177,
+            "n_a": 34,
+            "n_b": 12,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        }
+      ],
+      "track_control": {
+        "available": true,
+        "method": "pooled OLS with tyre age + global lap number, driver and compound fixed effects; fuel correction held at 0.030 s/age-lap",
+        "lap_count": 1033,
+        "design_rank": 23,
+        "tyre_age_slope_s_per_lap": 0.1694360543949409,
+        "standard_error": 0.004679364041876222,
+        "ci95_low": 0.16026450087286348,
+        "ci95_high": 0.1786076079170183,
+        "lap_number_slope_s_per_lap": -0.08001554618219757,
+        "r_squared": 0.7606137658661982,
+        "interpretation": "lap number is a coarse track-evolution proxy; control estimate is associational, not causal"
+      },
+      "status_excluded_laps": 0,
+      "conditions": {
+        "red_flag": false,
+        "safety_car": false,
+        "wet_conditions": false,
+        "mixed_weather": false,
+        "status_available": true,
+        "weather_available": true,
+        "green_lap_share": 0.964133219470538,
+        "status_samples": 1171,
+        "critical_status_samples": 0
+      }
+    },
+    {
+      "event": "Saudi Arabian Grand Prix 2024",
+      "eligible_stints": 22,
+      "candidate_stints": 5,
+      "negative_slope_stints": 17,
+      "candidate_laps": 111,
+      "compound_comparison": {
+        "available": false,
+        "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+        "takeaway": "no clear difference (insufficient independent stints)"
+      },
+      "fuel_sensitivity": [
+        {
+          "fuel_burn_benefit_s_per_lap": 0.02,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.03,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.04,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.06,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "SOFT",
+            "available": true,
+            "difference": -0.07836097666647676,
+            "ci95_low": -0.11150466631016623,
+            "ci95_high": -0.03427175824175797,
+            "n_a": 4,
+            "n_b": 3,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": true,
+            "takeaway": "difference is supported by this bootstrap sample"
+          }
+        }
+      ],
+      "track_control": {
+        "available": true,
+        "method": "pooled OLS with tyre age + global lap number, driver and compound fixed effects; fuel correction held at 0.030 s/age-lap",
+        "lap_count": 807,
+        "design_rank": 24,
+        "tyre_age_slope_s_per_lap": 0.06934369395554779,
+        "standard_error": 0.0069893456430683894,
+        "ci95_low": 0.05564457649513375,
+        "ci95_high": 0.08304281141596183,
+        "lap_number_slope_s_per_lap": -0.11166547577438503,
+        "r_squared": 0.7936188756014408,
+        "interpretation": "lap number is a coarse track-evolution proxy; control estimate is associational, not causal"
+      },
+      "status_excluded_laps": 40,
+      "conditions": {
+        "red_flag": false,
+        "safety_car": true,
+        "wet_conditions": false,
+        "mixed_weather": false,
+        "status_available": true,
+        "weather_available": true,
+        "green_lap_share": 0.9089958158995816,
+        "status_samples": 956,
+        "critical_status_samples": 54
+      }
+    },
+    {
+      "event": "Australian Grand Prix 2024",
+      "eligible_stints": 37,
+      "candidate_stints": 25,
+      "negative_slope_stints": 12,
+      "candidate_laps": 502,
+      "compound_comparison": {
+        "group_a": "HARD",
+        "group_b": "MEDIUM",
+        "available": true,
+        "difference": -0.029715306513855275,
+        "ci95_low": -0.05826306280901494,
+        "ci95_high": -0.007232781228124653,
+        "n_a": 22,
+        "n_b": 3,
+        "bootstrap_replicates": 2000,
+        "statistically_meaningful": true,
+        "takeaway": "difference is supported by this bootstrap sample"
+      },
+      "fuel_sensitivity": [
+        {
+          "fuel_burn_benefit_s_per_lap": 0.02,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.02678325975838567,
+            "ci95_low": -0.05578432874760106,
+            "ci95_high": -0.0038063328349531595,
+            "n_a": 20,
+            "n_b": 3,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": true,
+            "takeaway": "difference is supported by this bootstrap sample"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.03,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.029715306513855275,
+            "ci95_low": -0.05826306280901494,
+            "ci95_high": -0.007232781228124653,
+            "n_a": 22,
+            "n_b": 3,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": true,
+            "takeaway": "difference is supported by this bootstrap sample"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.04,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.036189426739062905,
+            "ci95_low": -0.06371256824160564,
+            "ci95_high": -0.013510519539827024,
+            "n_a": 26,
+            "n_b": 3,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": true,
+            "takeaway": "difference is supported by this bootstrap sample"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.06,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.01928439546000922,
+            "ci95_low": -0.06018131228914389,
+            "ci95_high": 0.028570443476724335,
+            "n_a": 30,
+            "n_b": 4,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        }
+      ],
+      "track_control": {
+        "available": true,
+        "method": "pooled OLS with tyre age + global lap number, driver and compound fixed effects; fuel correction held at 0.030 s/age-lap",
+        "lap_count": 825,
+        "design_rank": 23,
+        "tyre_age_slope_s_per_lap": 0.07492290216265676,
+        "standard_error": 0.0034227541838260252,
+        "ci95_low": 0.06821430396235775,
+        "ci95_high": 0.08163150036295577,
+        "lap_number_slope_s_per_lap": -0.050986545812052,
+        "r_squared": 0.7243272679165302,
+        "interpretation": "lap number is a coarse track-evolution proxy; control estimate is associational, not causal"
+      },
+      "status_excluded_laps": 42,
+      "conditions": {
+        "red_flag": false,
+        "safety_car": true,
+        "wet_conditions": false,
+        "mixed_weather": false,
+        "status_available": true,
+        "weather_available": true,
+        "green_lap_share": 0.897716894977169,
+        "status_samples": 1095,
+        "critical_status_samples": 57
+      }
+    },
+    {
+      "event": "Japanese Grand Prix 2024",
+      "eligible_stints": 2,
+      "candidate_stints": 2,
+      "negative_slope_stints": 0,
+      "candidate_laps": 24,
+      "compound_comparison": {
+        "available": false,
+        "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+        "takeaway": "no clear difference (insufficient independent stints)"
+      },
+      "fuel_sensitivity": [
+        {
+          "fuel_burn_benefit_s_per_lap": 0.02,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.03,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.04,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.06,
+          "comparison": {
+            "available": false,
+            "reason": "Need two compounds with at least 3 non-negative-slope eligible stints each.",
+            "takeaway": "no clear difference (insufficient independent stints)"
+          }
+        }
+      ],
+      "track_control": {
+        "available": false,
+        "reason": "Tyre age and lap number are not separately identifiable in this sample (rank-deficient design).",
+        "lap_count": 188,
+        "design_rank": 18,
+        "design_columns": 21
+      },
+      "status_excluded_laps": 626,
+      "conditions": {
+        "red_flag": true,
+        "safety_car": true,
+        "wet_conditions": false,
+        "mixed_weather": false,
+        "status_available": true,
+        "weather_available": true,
+        "green_lap_share": 0.23044838373305526,
+        "status_samples": 959,
+        "critical_status_samples": 718
+      }
+    },
+    {
+      "event": "Italian Grand Prix 2024",
+      "eligible_stints": 41,
+      "candidate_stints": 29,
+      "negative_slope_stints": 12,
+      "candidate_laps": 627,
+      "compound_comparison": {
+        "group_a": "HARD",
+        "group_b": "MEDIUM",
+        "available": true,
+        "difference": -0.019912806778551187,
+        "ci95_low": -0.11909092009031938,
+        "ci95_high": 0.054336290792162685,
+        "n_a": 23,
+        "n_b": 6,
+        "bootstrap_replicates": 2000,
+        "statistically_meaningful": false,
+        "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+      },
+      "fuel_sensitivity": [
+        {
+          "fuel_burn_benefit_s_per_lap": 0.02,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.06035466439825646,
+            "ci95_low": -0.17919861128976122,
+            "ci95_high": 0.031678658899336805,
+            "n_a": 23,
+            "n_b": 4,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.03,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.019912806778551187,
+            "ci95_low": -0.11909092009031938,
+            "ci95_high": 0.054336290792162685,
+            "n_a": 23,
+            "n_b": 6,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.04,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.025403446323131434,
+            "ci95_low": -0.11735090028928964,
+            "ci95_high": 0.049288823213813136,
+            "n_a": 25,
+            "n_b": 6,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        },
+        {
+          "fuel_burn_benefit_s_per_lap": 0.06,
+          "comparison": {
+            "group_a": "HARD",
+            "group_b": "MEDIUM",
+            "available": true,
+            "difference": -0.006209272598204127,
+            "ci95_low": -0.08796820172084825,
+            "ci95_high": 0.05706174988631213,
+            "n_a": 27,
+            "n_b": 8,
+            "bootstrap_replicates": 2000,
+            "statistically_meaningful": false,
+            "takeaway": "no clear difference (95% bootstrap interval includes zero)"
+          }
+        }
+      ],
+      "track_control": {
+        "available": true,
+        "method": "pooled OLS with tyre age + global lap number, driver and compound fixed effects; fuel correction held at 0.030 s/age-lap",
+        "lap_count": 918,
+        "design_rank": 24,
+        "tyre_age_slope_s_per_lap": 0.09263987043689353,
+        "standard_error": 0.004682480252911911,
+        "ci95_low": 0.08346220914118618,
+        "ci95_high": 0.10181753173260089,
+        "lap_number_slope_s_per_lap": -0.06489665649261685,
+        "r_squared": 0.6438275116292385,
+        "interpretation": "lap number is a coarse track-evolution proxy; control estimate is associational, not causal"
+      },
+      "status_excluded_laps": 0,
+      "conditions": {
+        "red_flag": false,
+        "safety_car": false,
+        "wet_conditions": false,
+        "mixed_weather": false,
+        "status_available": true,
+        "weather_available": true,
+        "green_lap_share": 1.0,
+        "status_samples": 1009,
+        "critical_status_samples": 0
+      }
+    }
+  ]
+}
