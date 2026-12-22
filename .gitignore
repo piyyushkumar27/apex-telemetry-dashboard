@@ -9,3 +9,16 @@ web/.next/
 web/.env.local
 web/tsconfig.tsbuildinfo
 cache/api/
+
+# Secrets and local env files (never commit these)
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# Build / deploy output
+web/out/
+web/.vercel/
+.vercel/

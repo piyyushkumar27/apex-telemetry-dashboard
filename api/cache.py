@@ -5,8 +5,9 @@ from pathlib import Path
 from typing import Any
 
 class HybridCache:
-    def __init__(self, directory: str|Path="cache/api", max_items: int=256):
-        self.directory=Path(directory);self.max_items=max_items;self._memory={};self._lock=threading.RLock()
+    def __init__(self, directory: str|Path|None=None, max_items: int=256):
+        # APEX_CACHE_DIR lets hosts with ephemeral disks (Render) use a temp dir instead of the repo.
+        self.directory=Path(directory) if directory else Path(os.getenv("APEX_CACHE_DIR","cache"))/"api";self.max_items=max_items;self._memory={};self._lock=threading.RLock()
     def _path(self,key:str)->Path:
         return self.directory/(hashlib.sha256(key.encode()).hexdigest()+".pkl")
     def get(self,key:str,ttl:float=86400)->Any|None:

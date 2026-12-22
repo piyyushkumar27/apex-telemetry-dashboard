@@ -9,5 +9,15 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.4
+      - key: DATA_SOURCE
+        value: openf1
+      # Render's disk is ephemeral: keep caches out of the repo directory.
+      - key: APEX_CACHE_DIR
+        value: /tmp/apex-cache
+      # The browser reaches the API through the Next.js rewrite (same origin), so CORS is not
+      # needed in production. Only add your Vercel URL here if you add direct browser calls.
       - key: CORS_ORIGINS
-        value: '*'
+        value: http://localhost:3000,http://127.0.0.1:3000
+      # OPENF1_USERNAME and OPENF1_PASSWORD (the optional paid real-time source) are
+      # intentionally NOT defined here and must never be added to this service.
+      # Without them the API serves "SIMULATED LIVE" replays only.

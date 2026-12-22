@@ -11,6 +11,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # tests/test_team_crest.py runs web/src/lib/teamCrest.ts through Node and needs web/node_modules
+      - run: npm ci
+        working-directory: web
       - run: python -m pip install --upgrade pip
       - run: pip install -r requirements.txt
       - run: pytest -q

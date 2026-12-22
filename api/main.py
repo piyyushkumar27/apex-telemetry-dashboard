@@ -23,7 +23,7 @@ ANALYSIS_SECTIONS=json.loads(_ANALYSIS_SECTION_FILE.read_text())
 ANALYSIS_SECTION_IDS={item["id"] for item in ANALYSIS_SECTIONS}
 
 app=FastAPI(title="Apex Telemetry API",version="1.0.0",description="Unofficial OpenF1-powered telemetry API.")
-_origins=[x.strip() for x in os.getenv("CORS_ORIGINS","*").split(",") if x.strip()]
+_origins=[x.strip() for x in os.getenv("CORS_ORIGINS","http://localhost:3000,http://127.0.0.1:3000").split(",") if x.strip()]
 app.add_middleware(CORSMiddleware,allow_origins=_origins,allow_credentials=False,allow_methods=["GET","OPTIONS"],allow_headers=["*"])
 
 

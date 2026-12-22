@@ -124,3 +124,11 @@ GitHub Actions checks the code; it does not host the live site. For a public dep
 The rebuild now includes the dark editorial design system, team identities and filters, a shared replay timeline, a data-driven circuit hero, tyres/pits, track, analysis, teams, and scroll-linked lap story. The former procedural car and airflow graphics were removed; no car model is displayed pending a properly licensed asset. Dense telemetry is rendered with custom SVG/canvas rather than stock chart widgets. No DRS value is rendered when the source channel is absent. Tyre degradation retains the domain layer's approximate fuel-mass correction heuristic (0.03 s/lap), disclosed in the UI as an assumption. The strategy simulator is a rough estimate, accepts explicitly illustrative pit-lap/loss assumptions, and is absent when the session lacks enough usable regression data. Insights remain conservative when timing/position samples are sparse.
 
 `npm audit` currently reports one moderate Next.js advisory and one high PostCSS advisory in the maintained Next.js dependency chain. The available suggested remediation requires a major Next.js upgrade; this rebuild did not apply a breaking forced upgrade. Re-check and update dependencies before public production deployment.
+
+## Deployment
+
+The backend (FastAPI) runs on Render and the frontend (`web/`, Next.js) on Vercel. Step-by-step instructions are in [DEPLOY.md](DEPLOY.md).
+
+Live URLs: `TODO: add live URLs after deploy`
+
+The replay feature is a **SIMULATED LIVE** replay of historical data. The optional paid real-time OpenF1 source is off by default and must not be enabled in the deployed config.
