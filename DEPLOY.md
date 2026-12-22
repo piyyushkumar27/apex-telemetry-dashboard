@@ -1,31 +1,63 @@
-# Deploy Apex Telemetry (Vercel + Render)
+# Deploying Apex Telemetry (Render backend + Vercel frontend)
 
-This repository contains a Next.js frontend in `web/` and a FastAPI backend at the repository root. GitHub Actions checks the code; it does not host the site.
+Time needed: about 30 minutes. No code changes are needed; you only enter settings in the dashboards.
 
-## 1. Deploy the API on Render
+Architecture: the browser talks only to the Vercel site. Next.js rewrites `/api/*` and `/live/*` to the Render backend (`web/next.config.ts`), so CORS is not required in production. The backend serves OpenF1 historical data (2023 onwards); live mode is a clearly labelled **SIMULATED LIVE** replay.
 
-1. In Render, choose **New → Blueprint** and select this repository and the branch you want to deploy (normally `main`). Render reads the root `render.yaml`.
-2. Wait for the `apex-telemetry-api` service to finish deploying. The service must have a public HTTPS URL, for example `https://apex-telemetry-api.onrender.com`.
-3. Check `https://YOUR-RENDER-API/health`. It should return JSON containing `"status":"ok"`.
-4. Then check `https://YOUR-RENDER-API/schedule?year=2024`. It should return a JSON event list. A 502 here means the API cannot currently fetch from OpenF1; it is separate from the frontend deployment.
+## Part A: Backend on Render
 
-## 2. Deploy the frontend on Vercel
+1. Render dashboard → **New** → **Blueprint** (recommended) → connect `piyyushkumar27/apex-telemetry-dashboard` → it reads `render.yaml` at the repo root. *(Or **New → Web Service** and enter the values below by hand.)*
+2. Root directory: leave empty (the backend is at the repo root).
+3. Build command: `pip install -r requirements.txt`
+4. Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+5. Environment variables (all non-secret; the blueprint already sets them):
 
-1. In Vercel, **Add New → Project** and import this repository.
-2. Set **Root Directory** to `web` (leave “Include files outside the root directory” enabled if Vercel displays that option; the frontend does not require it for normal Next builds).
-3. Select the Next.js framework preset. Use `npm ci` for install and `npm run build` for build.
-4. In **Project Settings → Environment Variables**, add:
-   - Name: `API_URL`
-   - Value: the Render API origin, e.g. `https://apex-telemetry-api.onrender.com` (no trailing slash and no `/api` path)
-   - Apply to Production and Preview as needed.
-5. Deploy or redeploy the selected branch. Vercel will rebuild on future pushes to that connected branch.
+   | Name | Value | Notes |
+   | --- | --- | --- |
+   | `PYTHON_VERSION` | `3.13.4` | |
+   | `DATA_SOURCE` | `openf1` | no account needed |
+   | `APEX_CACHE_DIR` | `/tmp/apex-cache` | Render's disk is ephemeral |
+   | `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | not needed in production (see above) |
 
-`web/next.config.ts` proxies browser `/api/*` requests server-side to `API_URL`. The `VERCEL` fallback uses the Render service name in `render.yaml`, but explicitly setting `API_URL` is recommended—especially if your Render URL differs.
+   **Do not add `OPENF1_USERNAME` or `OPENF1_PASSWORD`.** Those switch on the optional paid real-time source. They must stay unset on the deployed service.
+6. Health check path: `/health`
+7. Deploy, then copy the service URL (for example `https://apex-telemetry-api.onrender.com`).
+   Open `<that URL>/health` in a browser; it should return a small JSON body.
 
-## 3. Verify the public site
+## Part B: Frontend on Vercel
 
-Open the Vercel deployment. In browser DevTools → Network, confirm `/api/schedule?year=2024` returns HTTP 200 with an `events` array. If `/health` works but `/schedule` returns 502, the deployment wiring is working and the remaining issue is upstream OpenF1 availability/rate limits.
+1. Vercel dashboard → **Add New… → Project** → import the same repository.
+2. **Root Directory:** `web`
+3. Framework preset: Next.js (auto-detected). Build command and output: leave the defaults.
+4. Environment variables:
+   - `API_URL` = the Render URL from Part A (for example `https://apex-telemetry-api.onrender.com`). Server-side only, not exposed to the browser.
+   - `NEXT_PUBLIC_LIVE_WS_URL` = the same host with `wss://` (for example `wss://apex-telemetry-api.onrender.com`). This is public and not a secret. It is needed because Vercel rewrites do not proxy WebSocket connections (the replay panel uses a WebSocket). If you skip it, everything except the replay/live panel still works.
+5. Deploy and copy the Vercel URL.
 
-## Free-plan note
+> The repo also has `pages.yml` (GitHub Pages static export). A static export has no backend, so API calls fail there. Use the Vercel site as the real deployment, and consider disabling the Pages workflow.
 
-Render free web services can sleep when idle and take time to wake. This project does not include a scheduled keep-alive ping: it would only mask the free-plan idle behavior and is not an uptime guarantee. Use an always-on plan if the public demo needs reliable availability.
+## Part C: Wire up
+
+1. GitHub → repository **Settings → Secrets and variables → Actions → New repository secret**:
+   name `RENDER_BACKEND_URL`, value = the Render URL (no `/health`, no trailing slash needed).
+2. **Actions → keep-alive → Run workflow** once. The log should say "Backend is up."
+   The schedule then pings every ~14 minutes. Limits: GitHub can delay scheduled runs, and it disables scheduled workflows on public repos after 60 days without repo activity; re-enable it if that happens.
+3. Open the Vercel URL in a fresh incognito window.
+
+## Part D: Post-deploy checklist
+
+- [ ] Live frontend loads and shows a chart within ~60 s on first visit
+- [ ] One lap comparison works end-to-end
+- [ ] One tyre-degradation chart works end-to-end
+- [ ] The "Waking the analysis backend" banner appears when the backend is asleep (wait 20 minutes with keep-alive off, or suspend the Render service, then reload)
+- [ ] The "SIMULATED LIVE" label is visible on the replay feature, and the replay panel connects (needs `NEXT_PUBLIC_LIVE_WS_URL`)
+- [ ] No secret in the client bundle: after a local `npm run build`, run
+      `grep -rIl "OPENF1_PASSWORD\|OPENF1_USERNAME" web/.next` (should print nothing)
+- [ ] The paid real-time source is OFF: `<Render URL>/live/status` reports it as not configured
+
+## Known limits and TODOs
+
+- **Static fallback data: not included.** The repo contains no exported computed outputs (only screenshots), and none were invented. To add it later, save real API responses for 2 or 3 sessions under `web/public/fallback/` and render them while the API is waking.
+- **Cold start:** Render's free tier sleeps after about 15 minutes idle and takes 30 to 60 s to wake. The frontend shows a banner, times out after 75 s and retries gateway and network errors up to 4 times. If Vercel's proxy times out first, you will see a 504 and the retry takes over; check this once on a cold backend.
+- **Rate limits:** the backend calls OpenF1's free API at most once per ~2.05 s. A public site can exhaust this under heavy use; caches help but are per-instance and reset on restart.
+- **Debt not fixed here:** API paths such as `/analysis/*` are public and unauthenticated.

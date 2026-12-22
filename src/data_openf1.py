@@ -17,7 +17,8 @@ import pandas as pd
 import requests
 
 BASE_URL = "https://api.openf1.org/v1"
-CACHE_DIR = Path(__file__).resolve().parents[1] / "cache" / "openf1"
+# APEX_CACHE_DIR overrides the repo-local cache (use a temp dir on hosts with ephemeral disks).
+CACHE_DIR = Path(os.getenv("APEX_CACHE_DIR") or Path(__file__).resolve().parents[1] / "cache") / "openf1"
 REQUEST_TIMEOUT = (5, 25)
 MAX_RETRIES = 3
 MIN_REQUEST_INTERVAL = 2.05  # Free API tier: up to 3/s and 30/min; 2.05s keeps under both.
