@@ -1,5 +1,12 @@
 # Apex Telemetry
 
+## Live Demo
+
+- **Frontend (Vercel):** https://apex-telemetry-dashboard.vercel.app
+- **Backend API (Render health check):** https://apex-telemetry-api.onrender.com/health
+
+*The backend runs on Render's free tier and sleeps after about 15 minutes idle, so the first load can take 30–60 seconds to wake.*
+
 ## Statistical Findings analysis
 
 Open **Analysis → Findings** for data-backed qualifying-gap attribution, tyre-degradation estimates and leave-one-race-out pit-strategy checks. Heavy computations are cached for 24 hours; a cold first load may take a while because the historical OpenF1 endpoint is rate-paced. Use the Markdown and PDF buttons to export the currently selected event/session and driver pair.
