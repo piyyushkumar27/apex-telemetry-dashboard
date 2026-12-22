@@ -344,3 +344,77 @@ body {
     animation: apexPulseGlow 1.5s ease-in-out infinite;
   }
 }
+
+/* Cockpit surface system (3 elevation steps: page / panel / card) */
+:root {
+  --surface-page: #07080b;
+  --surface-panel: #0d1016;
+  --surface-card: #121620;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --radius-cockpit: 10px;
+}
+
+/* Telemetry typography */
+.lap-value,
+.hud-speed,
+.hud-meta,
+.gap-readout,
+.hero-stat strong,
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat-unit {
+  font-size: 0.6em;
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+}
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+/* Cockpit elevation + hairline borders, no heavy shadows */
+.glass,
+.session-picker {
+  background: var(--surface-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-cockpit);
+  box-shadow: none;
+}
+.timing-card,
+.hud-card,
+.hero-stat {
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-cockpit);
+  box-shadow: none;
+}
+.hero-stat small {
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+/* Trace draw-in once on mount (static when reduced motion is enabled) */
+@keyframes apexTraceDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chart-wrap svg path[stroke] {
+    transition: opacity 0.2s ease;
+  }
+  .lap-value,
+  .hud-speed,
+  .hero-stat strong {
+    transition: color 0.18s ease, opacity 0.18s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lap-value,
+  .hud-speed,
+  .hero-stat strong,
+  .chart-wrap svg path[stroke] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
