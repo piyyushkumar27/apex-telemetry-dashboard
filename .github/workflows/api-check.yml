@@ -1,0 +1,36 @@
+name: deployed API smoke check
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: Render API origin, for example https://apex-telemetry-api.onrender.com
+        required: true
+        type: string
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check health endpoint
+        env:
+          API_URL: ${{ inputs.api_url }}
+        run: |
+          set -euo pipefail
+          API_URL="${API_URL%/}"
+          [[ "$API_URL" == https://* ]] || { echo "Use the public HTTPS Render URL"; exit 1; }
+          curl --fail --silent --show-error --retry 8 --retry-delay 10 --retry-all-errors "$API_URL/health"
+      - name: Check historical schedule endpoint
+        env:
+          API_URL: ${{ inputs.api_url }}
+        run: |
+          set -euo pipefail
+          API_URL="${API_URL%/}"
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 --retry-all-errors "$API_URL/schedule?year=2024" -o /tmp/schedule.json
+          python - <<'PY'
+          import json
+          with open('/tmp/schedule.json', encoding='utf-8') as f:
+              data=json.load(f)
+          events=data.get('events', [])
+          if not events:
+              raise SystemExit('Schedule returned no events')
+          print(f"Schedule OK: {len(events)} events for {data.get('year')}")
+          PY
