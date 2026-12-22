@@ -243,3 +243,104 @@ body {
 .main-tabs button:hover {
   color: var(--text-1);
 }
+
+/* Motorsport Broadcast visual polish */
+:root {
+  --bg-0: #07080b;
+  --bg-1: #0a0c11;
+  --bg-2: #0d1016;
+  --bg-3: #141821;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.11);
+  --accent: #e5392b;
+  --accent-hi: #ff5244;
+}
+body {
+  background:
+    radial-gradient(ellipse 68% 42% at 14% -6%, rgba(229, 57, 43, 0.13), transparent 62%),
+    radial-gradient(ellipse 52% 38% at 92% 8%, rgba(86, 130, 210, 0.08), transparent 60%),
+    linear-gradient(180deg, #07080b 0%, #0a0c11 52%, #0d1016 100%);
+}
+.hero {
+  position: relative;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px -24px -12px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 56% 52% at 22% 38%, rgba(229, 57, 43, 0.11), transparent 72%);
+}
+.hero h1 {
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+.section-head {
+  position: relative;
+}
+.section-head h2 {
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.glass, .session-picker, .timing-card, .hud-card {
+  background: linear-gradient(155deg, rgba(16, 19, 27, 0.88), rgba(10, 12, 17, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 22px 54px -26px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+@supports (backdrop-filter: blur(14px)) {
+  .glass, .session-picker, .timing-card, .hud-card {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+.timing-card:hover, .hud-card:hover, .glass:hover {
+  border-color: color-mix(in srgb, var(--team, var(--accent)), rgba(255, 255, 255, 0.14) 68%);
+  box-shadow: 0 24px 58px -26px rgba(0, 0, 0, 0.92), inset 0 0 0 1px color-mix(in srgb, var(--team, var(--accent)), transparent 84%);
+}
+.wake-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(580px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 13, 19, 0.92);
+  color: #f2f4f7;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+@supports (backdrop-filter: blur(14px)) {
+  .wake-banner {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+.wake-title {
+  color: #ff5244;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+.wake-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5392b;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(229, 57, 43, 0.85);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wake-dot {
+    animation: apexPulseGlow 1.5s ease-in-out infinite;
+  }
+}
