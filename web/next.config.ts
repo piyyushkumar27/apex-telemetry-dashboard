@@ -20,7 +20,8 @@ const nextConfig: NextConfig = {
     : {
         async rewrites() {
           return [
-            { source: '/api/:path*', destination: `${api}/:path*` },
+            // /api is handled by web/src/app/api/[...path]/route.ts (health gate + offline
+            // snapshot fallback), so it is deliberately not rewritten here.
             { source: '/live/:path*', destination: `${api}/live/:path*` },
           ];
         },
