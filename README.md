@@ -74,6 +74,15 @@ Open `http://localhost:3000`. OpenAPI/Swagger is at `http://localhost:8000/docs`
 - [`analysis/SUMMARY.md`](analysis/SUMMARY.md) — exported analysis summary.
 - [`DEPLOY.md`](DEPLOY.md) — Render + Vercel setup, secrets, and post-deploy checklist.
 
+## Legacy Streamlit UI
+
+`legacy_streamlit/` holds the earlier Streamlit version of this dashboard and is kept for reference only:
+
+- `legacy_streamlit/app.py` — the single-file Streamlit app, importing the same `src/` modules (OpenF1 client, resampling, tyre fits, replay, insights, theme).
+- `legacy_streamlit/.streamlit/config.toml` — its dark theme settings.
+
+It is not part of the Render or Vercel deployment: `render.yaml` starts only the FastAPI app, no workflow references the folder, and `streamlit` / `plotly` are not in `requirements.txt`. Treat it as archived reference code rather than a supported entry point; the maintained UI is `web/`.
+
 ## Data and credits
 
 - **Data:** [OpenF1](https://openf1.org) — an unofficial, fan-made project, not affiliated with Formula 1, any team, or any manufacturer. Seasons from 2023 onward are available; the free tier is rate limited and historical data can be incomplete.
