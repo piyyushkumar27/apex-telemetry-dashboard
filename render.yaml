@@ -4,7 +4,10 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    # api.gateway binds the port first and answers /health in milliseconds, then imports
+    # api.main (pandas/numpy/scipy/scikit-learn) and prewarms the schedule cache in the
+    # background.
+    startCommand: uvicorn api.gateway:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -16,6 +19,11 @@ services:
         value: /tmp/apex-cache
       # The browser reaches the API through the Next.js rewrite (same origin), so CORS is not
       # needed in production. Only add your Vercel URL here if you add direct browser calls.
+      # Warm the schedule cache while the free instance is still booting.
+      - key: APEX_PREWARM
+        value: "1"
+      - key: APEX_PREWARM_YEAR
+        value: "2024"
       - key: CORS_ORIGINS
         value: http://localhost:3000,http://127.0.0.1:3000
       # OPENF1_USERNAME and OPENF1_PASSWORD (the optional paid real-time source) are
