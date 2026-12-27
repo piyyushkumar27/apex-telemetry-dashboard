@@ -9,8 +9,9 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 
 ## Screenshots
 
-![Lap comparison](docs/screenshots/lap-compare.png)
-![Gap attribution](docs/screenshots/gap-attribution.png)
+![Lap comparison: synchronised speed, throttle and brake traces for two drivers](docs/screenshots/final_hero_1440.png)
+![Gap attribution: faster-driver segments on the track map](docs/screenshots/final_track_1440.png)
+![Multi-driver pace: median lap pace ranked across the selected session](docs/screenshots/final_analysis_1440.png)
 
 ## What it does
 
@@ -24,6 +25,18 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 - **Backend:** FastAPI, OpenF1 client with a 2.05 s rate-limit interval, TTL cache with disk snapshots
 - **Frontend (`web/`):** Next.js (App Router), TypeScript, Tailwind CSS 4, Framer Motion, custom SVG/canvas telemetry plots
 - **Deploy:** Render (backend) + Vercel (frontend). The browser calls `/api/*` on the Vercel origin; Next.js rewrites it to the Render backend.
+
+## Design notes
+
+- **Distance is normalised instead of GPS-matched, because aligning two laps matters more than positional precision.** Each lap's distance trace is rescaled independently to a shared 0–1 lap fraction (`src/telemetry.py`) so laps with different sample counts and gaps can be compared at all. The cost is approximate segment boundaries: there is no nearest-line track matching, and the bin-count check is a binning sensitivity, not validation.
+- **The residual is reported instead of rescaling segments to the official gap, because a decomposition that absorbs its own error is not evidence.** Whatever the braking/cornering/acceleration split misses stays visible, so the headline gap cannot look tighter than the data supports.
+- **The 0.030 s/lap fuel correction (`FUEL_CORRECTION_S_PER_LAP` in `src/tyres.py`, `FUEL_BURN_BENEFIT_S_PER_LAP` in `src/analysis/findings.py`) is surfaced in the UI as an assumption because fitted tyre slopes are sensitive to it.** It is not measured, so every fit is rerun at 0.02/0.03/0.04/0.06 s/lap; a result that only survives one value shows up as fragile instead of being quietly reported.
+- **Confounded fits are excluded rather than smoothed, because negative tyre-age slopes are dominated by track evolution, fuel and pace management rather than degradation.** Excluded stints are listed, not dropped silently. The minimums keep small samples from producing confident-looking results: 12 clean laps per stint and >=3 distinct tyre ages (`MIN_STINT_LAPS` and the `nunique() < 3` age filter in `src/analysis/findings.py`), >=3 stints per group (`MIN_STINTS_PER_GROUP`), and 8 eligible races before the strategy agreement rate is called conclusive (`MIN_RACES_FOR_CONCLUSIVE_AGREEMENT`).
+- **Replay is labelled SIMULATED LIVE because a historical replay that reads like a live timing feed would be actively misleading.** The label is in both the payload and the UI (`api/main.py`, `web/src/app/live-panel.tsx`), and the paid real-time source stays off unless credentials are configured.
+- **Cold starts are handled in the client because the free Render instance sleeps and a silent failure looks like a broken app.** `web/src/app/wake-banner.tsx` shows a waking state and retries gateway/network errors, while `.github/workflows/keep-alive.yml` pings `$RENDER_BACKEND_URL/health` every 14 minutes to make sleep rarer. It reduces cold starts rather than removing them.
+- **OpenF1 calls are paced at 2.05 s and cached for 24 h because the free tier is rate limited and every cache is per-instance.** `MIN_REQUEST_INTERVAL` in `src/data_openf1.py` keeps the client under the published limits, and the 24 h TTLs in `api/main.py` mean a busy dashboard re-reads cache instead of the API.
+- **Team crests are generated SVGs rather than scraped logos because redistributing official marks is a licensing problem.** `crestSvg` in `web/src/lib/teamCrest.ts` derives a deterministic emblem from the team name and a normalised colour, so the UI stays team-coded without implying affiliation.
+- **The browser only calls its own origin because that removes CORS from production and keeps credentials out of the client bundle.** `web/next.config.ts` rewrites `/api/*` and `/live/*` to the backend, so `API_URL` remains server-side only.
 
 ## Running locally
 
