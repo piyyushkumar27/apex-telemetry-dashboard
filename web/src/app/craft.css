@@ -113,3 +113,67 @@ html{scroll-padding-top:88px}
 /* 7 — leftover glow in the tab content that is not part of this pass's brief. */
 .app-shell .timing-card{box-shadow:none;border:1px solid #232c38;border-radius:10px}
 .app-shell .pill{box-shadow:none}
+
+/* ── Offline / cold-start strip ───────────────────────────────────────────────
+   The old wake banner was a fixed pill floating over the top of the page, which
+   covered the nav and the first KPI cards. It is now a slim strip in normal flow:
+   it pushes the page down instead of covering it, and it disappears when the
+   backend answers normally. */
+.wake-banner {
+  position: static;
+  inset: auto;
+  transform: none;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+  min-height: 34px;
+  padding: 7px max(16px, calc((100vw - 1360px) / 2));
+  border: 0;
+  border-bottom: 1px solid #232c38;
+  border-radius: 0;
+  background: #101724;
+  box-shadow: none;
+  color: #c3ccd8;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+@supports (backdrop-filter: blur(14px)) {
+  .wake-banner { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.wake-banner .wake-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+  box-shadow: none;
+}
+.wake-banner.is-snapshot .wake-dot { background: #3f8fbf; }
+.wake-banner .wake-title {
+  color: #e8edf4;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.wake-banner .wake-copy { color: #94a1b2; }
+
+/* Loading placeholder for dynamically imported tab panels. */
+.skeleton-panel {
+  min-height: 320px;
+  border: 1px solid #232c38;
+  border-radius: 10px;
+  background: repeating-linear-gradient(90deg, #0f151f 0 14px, #121a25 14px 28px);
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-panel { animation: craft-skeleton 1.4s ease-in-out infinite; }
+}
+@keyframes craft-skeleton {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.8; }
+}
