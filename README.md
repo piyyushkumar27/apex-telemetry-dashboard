@@ -9,8 +9,8 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 
 ## Screenshots
 
-![Lap comparison](docs/screenshots/lap-compare.png)
-![Gap attribution](docs/screenshots/gap-attribution.png)
+![Lap comparison: synchronised speed, throttle and brake traces for two drivers](docs/screenshots/final_hero_1440.png)
+![Gap attribution: faster-driver segments on the track map](docs/screenshots/final_track_1440.png)
 
 ## What it does
 
@@ -24,6 +24,18 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 - **Backend:** FastAPI, OpenF1 client with a 2.05 s rate-limit interval, TTL cache with disk snapshots
 - **Frontend (`web/`):** Next.js (App Router), TypeScript, Tailwind CSS 4, Framer Motion, custom SVG/canvas telemetry plots
 - **Deploy:** Render (backend) + Vercel (frontend). The browser calls `/api/*` on the Vercel origin; Next.js rewrites it to the Render backend.
+
+## Design notes
+
+- **Normalised distance, not GPS matching.** Each lap's distance trace is rescaled independently to a shared 0–1 lap fraction before comparison. That is cheap and tolerant of sample gaps, but segment boundaries are approximate: there is no nearest-line track matching, and the bin-count check is a binning sensitivity, not validation.
+- **Show the residual instead of forcing a fit.** Segment deltas are not rescaled to the official lap-time gap. Whatever the decomposition misses stays visible as a residual, so the reported gap never looks tighter than the data supports.
+- **Fuel is an assumption, so it is labelled and swept.** Tyre fits apply a fixed 0.030 s/lap fuel-burn benefit that is not measured. It is shown in the UI and recomputed at 0.02/0.03/0.04/0.06 s/lap, so a result that only holds at one value is visible as such.
+- **Confounded fits are excluded, not smoothed.** Negative tyre-age slopes are tagged as likely confounded by track evolution, fuel and pace management and dropped from comparisons. Minimum sample sizes exist to stop confident-looking nonsense: 12 clean laps per stint, 3 tyre ages, 3 stints per group, and 8 eligible races before the strategy agreement rate is called conclusive.
+- **Replay is labelled as replay.** The WebSocket stream is historical playback and says SIMULATED LIVE (replay of …) in both the payload and the UI. Real-time OpenF1 is a separate paid source, off unless credentials are configured.
+- **Cold starts are handled in the client.** The free backend sleeps, so the frontend shows a waking banner and retries gateway/network errors rather than failing silently, and the keep-alive workflow reduces rather than removes sleep.
+- **Requests are paced and cached.** The OpenF1 client enforces a 2.05 s minimum interval with 24 h TTL caches and disk snapshots, keeping the dashboard inside the free tier instead of hammering the API.
+- **Crests are generated, not scraped.** Team emblems are deterministic SVGs derived from the team name and a normalised colour, which avoids redistributing official logos.
+- **Same-origin API.** The browser only calls `/api/*` and `/live/*` on its own origin and Next.js rewrites those to the backend, so there is no CORS in production and no credentials in the client bundle.
 
 ## Running locally
 
