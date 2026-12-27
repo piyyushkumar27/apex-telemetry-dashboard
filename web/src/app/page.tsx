@@ -1,6 +1,6 @@
-import Studio from '../components/studio/Studio';
+import Workspace from '../components/workspace/Workspace';
 
-/** Root route: the telemetry studio opens directly, with no landing page. */
+/** Root route: the telemetry workstation opens directly, with no landing page. */
 export default function Page() {
-  return <Studio />;
+  return <Workspace />;
 }
