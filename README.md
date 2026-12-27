@@ -18,6 +18,7 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 - **Qualifying gap attribution** — aligns two drivers' laps on normalised distance and splits the gap into braking, cornering, and acceleration segments.
 - **Tyre degradation** — linear regression per driver per stint with an approximate fuel-burn correction (fixed 0.03 s/lap heuristic, shown as an assumption in the UI) and bootstrap confidence intervals. A stint needs >=12 clean laps and >=3 distinct tyre ages; group comparisons need >=3 stints per group. Results that are likely confounded are flagged.
 - **Pit strategy check** — compares one-stop and two-stop plans against a fixed pit-loss model. Output is relative time, not absolute race time; traffic and undercuts are not modelled.
+- **Evidence labels** — every analysis panel is stamped Measured, Statistical test or Modeled, so the class of claim is visible before the number.
 - **Simulated live mode** — replays a historical session over WebSocket. Labelled SIMULATED LIVE in the UI; not real-time F1 data.
 
 ## Stack
