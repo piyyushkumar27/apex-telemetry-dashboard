@@ -20,3 +20,19 @@
 .sweep-flag{padding:2px 7px;border:1px solid color-mix(in srgb,#ffb020 55%,transparent);border-radius:999px;color:#ffcf7a;font:600 10px var(--mono);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .sweep-spread{color:var(--text-3);font-size:11px;white-space:nowrap}
 @media(max-width:540px){.sweep-row{grid-template-columns:1fr;gap:4px}.sweep-flags{justify-content:flex-start}}
+
+/* Residual display (Feature 3): the unexplained block is visually distinct from segments. */
+.residual-breakdown{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-1)}
+.residual-bar{position:relative;height:24px;border-radius:7px;background:color-mix(in srgb,var(--bg-3),transparent 25%);overflow:hidden}
+.residual-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--text-2);opacity:.7;z-index:2}
+.residual-block{position:absolute;top:3px;bottom:3px;border-radius:4px;min-width:1px}
+.residual-block.phase-braking,.residual-legend i.phase-braking{background:#ff7b6b}
+.residual-block.phase-cornering,.residual-legend i.phase-cornering{background:#58a6ff}
+.residual-block.phase-acceleration,.residual-legend i.phase-acceleration{background:#3dd598}
+.residual-block.phase-unknown,.residual-legend i.phase-unknown{background:#9099a8}
+.residual-block.residual-unexplained{top:1px;bottom:1px;z-index:1;background:repeating-linear-gradient(45deg,rgba(255,255,255,.34) 0 3px,rgba(255,255,255,.06) 3px 6px);border:1px dashed color-mix(in srgb,var(--text-1),transparent 40%)}
+.residual-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+.residual-legend>span{display:inline-flex;align-items:center;gap:6px;text-transform:capitalize}
+.residual-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.residual-legend i.unexplained{background:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 2px,rgba(255,255,255,.1) 2px 4px);border:1px dashed color-mix(in srgb,var(--text-1),transparent 40%)}
+.residual-note{margin:0;color:var(--text-3);font-size:12px;line-height:1.55}
