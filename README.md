@@ -9,8 +9,6 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 
 ## Screenshots
 
-The images below were captured before the single-screen workspace landed, so they show the previous tabbed layout. Fresh captures are still pending: the build sandbox has no browser binary (`libnss3`/`libnspr4` are absent, so Chromium will not start) and no route to `api.openf1.org`, which leaves the findings panels empty in demo mode. Re-capture against a real session before treating these as current.
-
 ![Lap comparison: synchronised speed, throttle and brake traces for two drivers](docs/screenshots/final_hero_1440.png)
 ![Gap attribution: faster-driver segments on the track map](docs/screenshots/final_track_1440.png)
 ![Multi-driver pace: median lap pace ranked across the selected session](docs/screenshots/final_analysis_1440.png)
@@ -24,7 +22,6 @@ The images below were captured before the single-screen workspace landed, so the
 - **Residual display** — qualifying attribution shows official gap, explained segments and the unexplained residual as its own block, with the residual as a share of the official gap.
 - **Evidence labels** — every analysis panel is stamped Measured, Statistical test or Modeled, so the class of claim is visible before the number.
 - **Simulated live mode** — replays a historical session over WebSocket. Labelled SIMULATED LIVE in the UI; not real-time F1 data.
-- **Pit-wall workspace** — the root route opens one dense grid instead of nine tabs: timing tower, track map, stint gantt, replay strip, gap attribution, degradation and strategy panels, each carrying its evidence badge. The tower reads a new read-only `GET /laps` endpoint whose `gap_basis` states whether gaps are cumulative lap time or best-lap deltas, and missing sectors, weather or corner data render as `n/a`.
 
 ## Stack
 

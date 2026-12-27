@@ -103,34 +103,3 @@ def test_track_replay_insights_and_analysis(monkeypatch):
     insight=client.get("/insights",params=base).json();assert insight["insights"]
     assert client.get("/analysis/race-pace",params=base).status_code==200
     assert client.get("/analysis/not-real",params=base).status_code==404
-
-
-def test_laps_history_endpoint_degrades_missing_sectors_and_weather_to_null(monkeypatch):
-    patch_data(monkeypatch)
-    response=client.get("/laps",params={"year":2024,"event":"Test GP","session":"Qualifying"})
-    assert response.status_code==200
-    body=response.json()
-    assert body["laps"] and body["corner_markers_available"] is False
-    row=body["laps"][0]
-    assert {"driver","driver_number","lap_number","position","lap_seconds","sector1_seconds","compound","tyre_life","stint","pit_out","track_status","gap_seconds","interval_seconds","best_gap_seconds","gap_basis"}<=set(row)
-    assert row["sector1_seconds"] is None  # fixture laps carry no sector times
-    assert body["weather"]["samples"]==0 and body["weather"]["latest"] is None
-    assert body["track_status"]["latest"] is None and body["race_control"]["messages"]==[]
-
-
-def test_laps_history_computes_cumulative_gaps_only_when_laps_are_contiguous(monkeypatch):
-    rows=[]
-    for driver,offset in (("AAA",0.0),("BBB",1.5)):
-        for lap in range(1,4):
-            rows.append({"Driver":driver,"DriverNumber":1 if driver=="AAA" else 2,"LapNumber":lap,
-                         "LapDuration":60.0+offset,"LapTime":pd.to_timedelta(60.0+offset,unit="s"),
-                         "Compound":"SOFT","TyreLife":lap,"Stint":1,"IsPitOutLap":False,"Position":1 if driver=="AAA" else 2})
-    data={"laps":pd.DataFrame(rows),"drivers":[{"abbreviation":"AAA","number":"1","team":"A"},{"abbreviation":"BBB","number":"2","team":"B"}],
-          "colors":{"AAA":"#111111","BBB":"#222222"},"event":"Test GP","year":2024,"session_name":"Race","session_key":7,"weather":pd.DataFrame()}
-    monkeypatch.setattr(api,"session_data",lambda *a:data)
-    body=client.get("/laps",params={"year":2024,"event":"Test GP","session":"Race"}).json()
-    assert body["gap_basis"]=="cumulative_lap_time"
-    bbb=[x for x in body["laps"] if x["driver"]=="BBB" and x["lap_number"]==3][0]
-    assert abs(bbb["gap_seconds"]-4.5)<1e-9 and abs(bbb["interval_seconds"]-4.5)<1e-9  # 3 laps x 1.5 s
-    aaa=[x for x in body["laps"] if x["driver"]=="AAA" and x["lap_number"]==3][0]
-    assert aaa["gap_seconds"]==0.0 and aaa["interval_seconds"] is None
