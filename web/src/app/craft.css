@@ -108,6 +108,14 @@ html{scroll-padding-top:88px}
 .chart-tick{fill:var(--text-3);font:500 9.5px var(--mono)}
 .chart-axis-line,.chart-axis-tick{stroke:#2a3543;stroke-width:1}
 .chart-playhead{stroke:#8b98a8;stroke-width:1;stroke-dasharray:4 4;filter:none!important}
+/* Which drivers are on the plot, and who is missing data (never draw one line silently). */
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:2px 0 0}
+.chart-legend span{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-1)}
+.chart-legend span i{width:14px;height:2px;border-radius:1px;flex:none}
+.chart-legend span small{font:500 10px/1.2 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--text-3)}
+.chart-legend span.is-missing{color:var(--text-3)}
+.chart-legend span.is-missing i{background:repeating-linear-gradient(90deg,var(--text-3) 0 3px,transparent 3px 6px)}
+.chart-note{margin:0;padding:8px 10px;border:1px solid #3a2a1f;border-left:2px solid #d97706;border-radius:6px;background:#171208;color:#d8c6a8;font:500 11.5px/1.45 var(--sans)}
 .track-canvas{display:block;width:100%;height:100%;min-height:320px;border:1px solid #232c38;border-radius:8px;background:var(--bg-2)}
 
 /* 7 — leftover glow in the tab content that is not part of this pass's brief. */

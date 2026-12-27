@@ -81,8 +81,11 @@ function drawCircuit(ctx:CanvasRenderingContext2D,width:number,height:number,tra
   ctx.globalAlpha=1;
   const focus=Math.max(0,Math.min(n-1,Math.round(opts.highlight??n-1)));
   const pts=traces.slice(0,2).map(t=>({x:f.X(focus),y:f.Y(focus),color:t.color,alpha:dim(t)}));
+  // Both cars share the racing line, so at the start of a lap their markers land on the same
+  // pixel and one hides the other. Offset them whenever they are close, including exactly
+  // coincident (d < 0.01), which previously fell through and drew a single dot.
   if(pts.length===2){const dx=pts[1].x-pts[0].x,dy=pts[1].y-pts[0].y,d=Math.hypot(dx,dy);
-    if(d<18&&d>0.01){const ox=dy/d*8,oy=-dx/d*8;pts[0].x-=ox;pts[0].y-=oy;pts[1].x+=ox;pts[1].y+=oy;}}
+    if(d<18){const ox=d>0.01?dy/d*8:0,oy=d>0.01?-dx/d*8:8;pts[0].x-=ox;pts[0].y-=oy;pts[1].x+=ox;pts[1].y+=oy;}}
   pts.forEach(p=>{ctx.globalAlpha=p.alpha;ctx.beginPath();ctx.arc(p.x,p.y,7.5,0,Math.PI*2);ctx.fillStyle=CIRCUIT.page;ctx.fill();
     ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();});
   ctx.globalAlpha=1;ctx.fillStyle=CIRCUIT.marker;ctx.font='600 11px "IBM Plex Mono", monospace';
@@ -101,6 +104,14 @@ const CHART={w:960,h:380,left:72,right:930,speed:{top:24,bottom:148},throttle:{t
 
 function RaceEngineer({data,reduced,focusTeam=null,activeTeams=null,idx,setIdx,playing,setPlaying,rate,setRate}:{data:LapData;reduced:boolean;focusTeam?:string|null;activeTeams?:string[]|null;idx:number;setIdx:(v:number|((x:number)=>number))=>void;playing:boolean;setPlaying:(v:boolean|((x:boolean)=>boolean))=>void;rate:number;setRate:(v:number)=>void}){
  const traces=data.drivers;
+ // A driver can come back with distance but no speed/throttle/brake samples (partial OpenF1
+ // telemetry). Such a series has no finite values, so its path would be all-NaN and simply
+ // not paint: the chart would silently show one driver. Detect that and say so instead.
+ const hasSamples=(values?:number[])=>Array.isArray(values)&&values.some(v=>Number.isFinite(v));
+ const plotted=traces.filter(t=>hasSamples(t.speed)&&hasSamples(t.throttle));
+ const missing=traces.filter(t=>!plotted.includes(t));
+ const sameInk=traces.length===2&&traces[0]?.color===traces[1]?.color;
+ const ink=(t:Trace)=>sameInk&&traces.indexOf(t)===1?shadeColor(t.color,9):t.color;
  const max=Math.max(1,traces[0]?.distance.length||1)-1;
  const canvas=useRef<HTMLCanvasElement>(null);
  const chart=useRef<HTMLDivElement>(null);
@@ -169,6 +180,19 @@ function RaceEngineer({data,reduced,focusTeam=null,activeTeams=null,idx,setIdx,p
    <div className="pedals"><label>Throttle<div className="pedalbar"><i style={{width:`${Math.max(0,Math.min(100,t.throttle[idx]||0))}%`}}/></div></label><label>Brake<div className="pedalbar"><i style={{width:`${Math.max(0,Math.min(100,(t.brake[idx]||0)*100))}%`}}/></div></label></div>
   </div>)}</div>
 
+  <div className="chart-legend" aria-label="Drivers plotted">
+   {traces.map(t=>{
+    const shows=plotted.includes(t),label=shows?(t.team||''):'no speed samples';
+    return <span key={t.driver} className={shows?'':'is-missing'}>
+     <i style={{background:ink(t)} as CSSProperties}/>
+     <b>{t.driver}</b>
+     {label?<small>{label}</small>:null}
+    </span>;
+   })}
+  </div>
+  {missing.length>0&&<p className="chart-note">
+   {missing.map(t=>t.driver).join(' and ')} returned no speed or throttle samples for this session, so {plotted.length===1?`only ${plotted[0]?.driver} is`:`${plotted.map(t=>t.driver).join(' and ')} are`} drawn. Nothing is interpolated to fill the gap.
+  </p>}
   <div className="delta-bar" role="status" aria-label="Delta summary">
    <span className="delta-bar-tag">Delta</span>
    <b>{traces[0]?.driver} {delta>0?`+${delta.toFixed(3)} s`:'—'}</b>
@@ -187,13 +211,13 @@ function RaceEngineer({data,reduced,focusTeam=null,activeTeams=null,idx,setIdx,p
      {[CHART.speed.top,CHART.speed.bottom].map((y,i)=><text key={`st${i}`} className="chart-tick" x={CHART.left-8} y={y+3} textAnchor="end">{i===0?Math.round(Math.max(...(traces[0]?.speed??[0]))):0}</text>)}
      {[0,50,100].map((v,i)=><text key={`tt${v}`} className="chart-tick" x={CHART.left-8} y={CHART.throttle.bottom-(i/2)*(CHART.throttle.bottom-CHART.throttle.top)+3} textAnchor="end">{v}</text>)}
      {[0,1].map((v,i)=><text key={`bt${v}`} className="chart-tick" x={CHART.left-8} y={CHART.brake.bottom-(i)*(CHART.brake.bottom-CHART.brake.top)+3} textAnchor="end">{i===0?'OFF':'ON'}</text>)}
-     {traces.map(t=>{
-      const speed=series(t,'speed',CHART.speed),throttle=series(t,'throttle',CHART.throttle),brake=series(t,'brake',CHART.brake);
-      return <g key={t.driver} style={{'--team':t.color} as CSSProperties}>
-       <path d={brakeArea(t)} fill={t.color} fillOpacity={0.12} stroke="none"/>
-       <path d={speed.line} fill="none" stroke={t.color} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round"/>
-       <path d={throttle.line} fill="none" stroke={t.color} strokeWidth={1.5} strokeOpacity={0.72} strokeLinejoin="round"/>
-       <path d={stepped(brake.values,brake.x,brake.y)} fill="none" stroke={t.color} strokeWidth={1.75} strokeLinejoin="round"/>
+     {plotted.map(t=>{
+      const speed=series(t,'speed',CHART.speed),throttle=series(t,'throttle',CHART.throttle),brake=series(t,'brake',CHART.brake),color=ink(t);
+      return <g key={t.driver} style={{'--team':color} as CSSProperties}>
+       <path d={brakeArea(t)} fill={color} fillOpacity={0.12} stroke="none"/>
+       <path d={speed.line} fill="none" stroke={color} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round"/>
+       <path d={throttle.line} fill="none" stroke={color} strokeWidth={1.5} strokeOpacity={0.72} strokeLinejoin="round"/>
+       <path d={stepped(brake.values,brake.x,brake.y)} fill="none" stroke={color} strokeWidth={1.75} strokeLinejoin="round"/>
       </g>;
      })}
      <line className="chart-axis-line" x1={CHART.left} x2={CHART.right} y1={CHART.axisY} y2={CHART.axisY}/>
