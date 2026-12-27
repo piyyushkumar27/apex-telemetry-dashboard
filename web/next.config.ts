@@ -11,6 +11,9 @@ if (process.env.VERCEL && !isPages && !process.env.API_URL) {
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['*.e2b.app'],
+  // The /api route handler reads the offline snapshot from disk, so make sure the file is
+  // traced into the server bundle (Vercel functions do not always include public/).
+  outputFileTracingIncludes: { '/api/[...path]': ['./public/snapshots/**'] },
   ...(isPages
     ? {
         output: 'export',
