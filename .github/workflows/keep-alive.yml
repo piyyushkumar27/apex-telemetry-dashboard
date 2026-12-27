@@ -1,17 +1,21 @@
 name: keep-alive
 
 # Pings the Render backend's /health endpoint so the free service is less likely to be asleep.
+# /health is answered by api.gateway before the heavy app finishes importing, and the ping
+# also triggers the cold start, so a visitor rarely waits on the warm-up.
 # The URL comes from the RENDER_BACKEND_URL repository secret; it is never hardcoded here.
 # If the secret is not set, the job exits successfully with a message.
 #
 # Notes:
-# - GitHub may delay scheduled runs, so this reduces cold starts but does not remove them.
+# - GitHub may delay scheduled runs (often 5-20 min, occasionally hours), so this reduces
+#   cold starts but does not remove them. For a tighter ping interval add an external free
+#   monitor (UptimeRobot/cron-job.org) on <Render URL>/health every 5 minutes; see DEPLOY.md.
 # - GitHub disables scheduled workflows in a public repo after 60 days without repository
 #   activity. Re-enable it in the Actions tab (or push a commit) if that happens.
 
 on:
   schedule:
-    - cron: "*/14 * * * *"
+    - cron: "*/7 * * * *"
   workflow_dispatch:
 
 permissions:

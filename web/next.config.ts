@@ -11,6 +11,9 @@ if (process.env.VERCEL && !isPages && !process.env.API_URL) {
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['*.e2b.app'],
+  // The /api route handler reads the offline snapshot from disk, so make sure the file is
+  // traced into the server bundle (Vercel functions do not always include public/).
+  outputFileTracingIncludes: { '/api/[...path]': ['./public/snapshots/**'] },
   ...(isPages
     ? {
         output: 'export',
@@ -20,7 +23,8 @@ const nextConfig: NextConfig = {
     : {
         async rewrites() {
           return [
-            { source: '/api/:path*', destination: `${api}/:path*` },
+            // /api is handled by web/src/app/api/[...path]/route.ts (health gate + offline
+            // snapshot fallback), so it is deliberately not rewritten here.
             { source: '/live/:path*', destination: `${api}/live/:path*` },
           ];
         },

@@ -1,4 +1,10 @@
 """Pure-logic tests use synthetic tables only; no network calls."""
+import pytest
+
+# src.data is the legacy FastF1 loader. FastF1 is deliberately not in requirements.txt
+# (the API reads OpenF1 through src.data_openf1), so skip these tests where it is absent.
+pytest.importorskip("fastf1", reason="optional legacy FastF1 loader is not installed")
+
 import numpy as np
 import pandas as pd
 from src.tyres import extract_stints,fit_degradation,clean_laps

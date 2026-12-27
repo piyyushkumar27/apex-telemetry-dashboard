@@ -1,3 +1,9 @@
+import pytest
+
+# src.race_engineer renders Plotly HTML for the archived Streamlit app; plotly is
+# deliberately not in requirements.txt, so skip these tests where it is absent.
+pytest.importorskip("plotly", reason="optional Plotly rendering is not installed")
+
 import numpy as np
 import pandas as pd
 from src.race_engineer import prepare_engineer_payload

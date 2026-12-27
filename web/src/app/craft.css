@@ -1,0 +1,179 @@
+/* Craft pass — one scoped stylesheet that flattens the neon era.
+ * Imported last from page.tsx so it wins over globals.css, head-to-head.css,
+ * live-panel.css and findings.css. No layout structure is changed here: only
+ * spacing, type scale, borders and the removal of every glow/drop-shadow. */
+
+/* 1 — sticky-header scroll offset: nothing may tuck under the 64px top line. */
+html{scroll-padding-top:88px}
+.app-shell{padding-top:28px}
+.hero,.hero-stats,.section-head,.main-tabs{scroll-margin-top:88px}
+.app-shell .topline{background:var(--bg-2);border-bottom:1px solid #232c38;backdrop-filter:blur(12px);height:auto;min-height:64px;padding:10px 0}
+.app-shell .topline .brand{min-width:0;overflow:visible}
+.app-shell .brand-name{line-height:1.15}
+.app-shell .section-head h2{line-height:1.18;padding:2px 0 0;overflow:visible}
+
+/* 2 — KPI strip: five compact cards on one row, no glow, no 130px voids. */
+.app-shell .hero-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border:0;margin:4px 0 var(--space-5)}
+.app-shell .hero-stat{min-height:72px;padding:12px 16px;gap:2px;justify-content:center;border:1px solid #232c38;border-radius:8px;background:var(--bg-1);box-shadow:none;grid-column:auto}
+.app-shell .hero-stat:nth-child(n){border-right:1px solid #232c38;border-bottom:1px solid #232c38;grid-column:auto}
+.app-shell .hero-stat-unit{position:static;order:-1;color:var(--text-3);font:700 10px/1 var(--sans);letter-spacing:.12em}
+.app-shell .hero-stat strong{font:600 22px/1.15 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--text-1)}
+.app-shell .hero-stat small{margin-top:1px;font-size:11px;line-height:1.25;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:1080px){.app-shell .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.app-shell .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 3 — driver comparison cards: compact, flat, no watermark, no glow. */
+.broadcast-selection .head-to-head-row{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:14px}
+.versus-driver-card{min-height:132px;padding:16px 20px;border:1px solid #232c38;border-radius:10px;background:var(--bg-1);box-shadow:none;transition:border-color .2s,background .2s}
+.versus-driver-card:hover{transform:none;border-color:#2f3b4a;background:#141a22;box-shadow:none}
+.versus-driver-card:before{display:none}
+.card-ghost-number,.card-crest-watermark{display:none}
+.card-edge{position:absolute;inset:10px auto 10px 0;width:3px;border-radius:2px;background:var(--team);box-shadow:none;opacity:.9}
+.versus-driver-card.right .card-edge{left:auto;right:0}
+.card-main{gap:10px}
+.card-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.card-crest{width:36px;height:36px;flex:none;display:inline-flex}
+.card-crest .crest-svg{width:36px!important;height:36px!important}
+.card-code-wrap{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-abbr{font:800 36px/.95 var(--sans);letter-spacing:.02em;text-transform:uppercase;animation:none}
+.card-meta{font:500 12px/1.3 var(--sans);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-lap{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.card-lap b{font:500 30px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card-lap small{font:700 10px/1 var(--sans);letter-spacing:.12em;color:var(--text-3)}
+.card-delta{font:500 11.5px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--text-2);padding:3px 7px;border:1px solid #232c38;border-radius:999px;background:var(--bg-2)}
+.versus-driver-card.right .card-identity{flex-direction:row-reverse}
+.versus-driver-card.right .card-code-wrap{align-items:flex-end}
+.versus-center .versus-badge{width:44px;height:44px;border:1px solid #232c38;background:var(--bg-1);box-shadow:none;animation:none}
+.versus-badge span{font:600 12px/1 var(--sans);letter-spacing:.18em;color:var(--text-2)}
+.swap-drivers{width:30px;height:30px;border:1px solid #232c38;background:var(--bg-1);color:var(--text-2)}
+.swap-drivers:hover{transform:none;color:var(--text-1);border-color:#33414f}
+.teammate-link{border:1px solid #232c38;border-radius:999px;padding:5px 12px;background:var(--bg-1);color:var(--text-2);font:500 12px/1.2 var(--sans)}
+.teammate-link:hover:not(:disabled){color:var(--text-1);border-color:#33414f}
+.teammate-link span{color:var(--text-3);font-size:13px}
+.broadcast-divider{background:linear-gradient(90deg,#232c38,transparent)}
+.broadcast-team-chip{height:34px;border:1px solid #232c38;border-radius:999px;background:var(--bg-1);box-shadow:none}
+.broadcast-team-chip:hover{transform:none;background:var(--bg-2);border-color:#2f3b4a;box-shadow:none}
+.broadcast-team-chip.selected{background:color-mix(in srgb,var(--team),transparent 88%);border-color:color-mix(in srgb,var(--team),transparent 55%);box-shadow:none}
+.broadcast-team-chip.focused{border-color:var(--team);box-shadow:none}
+.broadcast-team-chip:before{height:2px;opacity:.55}
+.sort-segment{border-radius:10px}
+.sort-segment button{border-radius:8px}
+.sort-indicator{border-radius:8px;box-shadow:inset 0 0 0 1px #232c38}
+
+/* 4 — race-engineer panel: hairline border, neutral scrubber, compact HUD. */
+.app-shell .glass{border:1px solid #232c38;border-radius:10px;background:var(--bg-1);box-shadow:none;padding:16px}
+.engineer-panel{display:grid;gap:12px}
+.engineer-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.engineer-title{font:600 12px/1.2 var(--sans);letter-spacing:.02em;color:var(--text-1)}
+.engineer-toolbar .toolbar-btn.primary{border:1px solid #232c38;border-radius:8px;background:var(--bg-2);color:var(--text-1);box-shadow:none}
+.engineer-distance{font:500 11.5px/1 var(--mono);min-width:66px;text-align:right}
+.speed-segment{border:1px solid #232c38;border-radius:8px;background:var(--bg-1);padding:2px}
+.speed-segment button{border:0;border-radius:6px;background:transparent;color:var(--text-2);font:500 11.5px/1 var(--mono);min-height:24px;padding:0 9px}
+.speed-segment button:hover{background:var(--bg-2);color:var(--text-1);border-color:transparent}
+.speed-segment button.active{background:var(--bg-3);color:var(--text-1);box-shadow:none}
+.engineer-toolbar input[type="range"]{-webkit-appearance:none;appearance:none;flex:1;min-width:140px;height:4px;border-radius:999px;border:0;outline:none;background:linear-gradient(90deg,var(--accent) 0 var(--fill,0%),#2a3543 var(--fill,0%) 100%)}
+.engineer-toolbar input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#e6edf3;border:2px solid var(--accent);box-shadow:none;cursor:pointer}
+.engineer-toolbar input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#e6edf3;border:2px solid var(--accent);box-shadow:none;cursor:pointer}
+.hud-grid{gap:12px}
+.hud-card{min-height:78px;padding:10px 12px;border:1px solid #232c38;border-radius:8px;background:var(--bg-2);box-shadow:none}
+.hud-card.dimmed{opacity:.4;filter:none}
+.hud-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hud-speed{font:500 18px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--text-1)}
+.hud-speed small{font:500 10px/1 var(--sans);color:var(--text-3);margin-left:2px}
+.gauge{height:4px;border-radius:2px;background:#2a3543;margin:7px 0 5px;box-shadow:none}
+.gauge i{background:var(--team);box-shadow:none;border-radius:2px}
+.hud-meta{font:500 10.5px/1.4 var(--mono);color:var(--text-2)}
+.pedals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pedals label{font:600 9px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.pedalbar{height:4px;border-radius:2px;background:#2a3543;margin-top:3px;overflow:hidden}
+.pedalbar i{display:block;height:100%;background:var(--team);box-shadow:none;border-radius:2px}
+
+/* 5 — delta summary bar replaces the slanted caption line. */
+.delta-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 11px;border:1px solid #232c38;border-radius:8px;background:var(--bg-2);font:500 11.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--text-2)}
+.delta-bar-tag{font:600 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.delta-bar b{color:var(--text-1);font-weight:500}
+.delta-bar-sep{color:var(--text-3)}
+.delta-bar-note{color:var(--text-2)}
+.delta-bar-hint{margin-left:auto;font:400 10.5px/1.3 var(--sans);color:var(--text-3)}
+
+/* 6 — telemetry chart: crisp strokes, label gutter, real axes, no filters. */
+.engineer-panel .chart-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:stretch}
+@media(max-width:1100px){.engineer-panel .chart-grid{grid-template-columns:minmax(0,1fr)}}
+.chart-wrap{height:auto;min-width:0;border:1px solid #232c38;border-radius:8px;background:var(--bg-2);padding:8px 10px}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-wrap g[style] path{filter:none!important}
+.chart-gridlines line{stroke:#1b2430;stroke-width:1}
+.chart-gutter-title{fill:var(--text-2);font:600 9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.chart-gutter-unit{fill:var(--text-3);font-weight:500;letter-spacing:.06em}
+.chart-tick{fill:var(--text-3);font:500 9.5px var(--mono)}
+.chart-axis-line,.chart-axis-tick{stroke:#2a3543;stroke-width:1}
+.chart-playhead{stroke:#8b98a8;stroke-width:1;stroke-dasharray:4 4;filter:none!important}
+.track-canvas{display:block;width:100%;height:100%;min-height:320px;border:1px solid #232c38;border-radius:8px;background:var(--bg-2)}
+
+/* 7 — leftover glow in the tab content that is not part of this pass's brief. */
+.app-shell .timing-card{box-shadow:none;border:1px solid #232c38;border-radius:10px}
+.app-shell .pill{box-shadow:none}
+
+/* ── Offline / cold-start strip ───────────────────────────────────────────────
+   The old wake banner was a fixed pill floating over the top of the page, which
+   covered the nav and the first KPI cards. It is now a slim strip in normal flow:
+   it pushes the page down instead of covering it, and it disappears when the
+   backend answers normally. */
+.wake-banner {
+  position: static;
+  inset: auto;
+  transform: none;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+  min-height: 34px;
+  padding: 7px max(16px, calc((100vw - 1360px) / 2));
+  border: 0;
+  border-bottom: 1px solid #232c38;
+  border-radius: 0;
+  background: #101724;
+  box-shadow: none;
+  color: #c3ccd8;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+@supports (backdrop-filter: blur(14px)) {
+  .wake-banner { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.wake-banner .wake-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+  box-shadow: none;
+}
+.wake-banner.is-snapshot .wake-dot { background: #3f8fbf; }
+.wake-banner .wake-title {
+  color: #e8edf4;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.wake-banner .wake-copy { color: #94a1b2; }
+
+/* Loading placeholder for dynamically imported tab panels. */
+.skeleton-panel {
+  min-height: 320px;
+  border: 1px solid #232c38;
+  border-radius: 10px;
+  background: repeating-linear-gradient(90deg, #0f151f 0 14px, #121a25 14px 28px);
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-panel { animation: craft-skeleton 1.4s ease-in-out infinite; }
+}
+@keyframes craft-skeleton {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.8; }
+}
