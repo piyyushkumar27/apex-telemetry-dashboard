@@ -9,6 +9,11 @@ import TrackMapPanel from './TrackMapPanel';
 import TelemetryTrace, { type ComparisonPayload } from './TelemetryTrace';
 import StintGantt, { type StintKey, type TyresPayload } from './StintGantt';
 import ReplayStrip from './ReplayStrip';
+import GapAttributionPanel from './GapAttributionPanel';
+import TyreDegradationPanel from './TyreDegradationPanel';
+import StrategyMatrixPanel from './StrategyMatrixPanel';
+import DataQualityDrawer from './DataQualityDrawer';
+import '../../app/findings.css';
 import './workspace.css';
 
 type Schedule = { events: { meeting_key: number; meeting_name: string; location?: string }[] };
@@ -34,6 +39,7 @@ export default function Workspace() {
   const tyres = useApi<TyresPayload>(`/tyres?${query}`, Boolean(event && session));
   const track = useApi<{ traces: never[]; sector_winners: never[] }>(`/track?${query}&driver1=${encodeURIComponent(driverA)}&driver2=${encodeURIComponent(driverB)}&points=600`, Boolean(event && session && driverA && driverB));
   const comparison = useApi<ComparisonPayload>(`/lap-comparison?${query}&driver1=${encodeURIComponent(driverA)}&driver2=${encodeURIComponent(driverB)}&points=600`, Boolean(event && session && driverA && driverB));
+  const findings = useApi<any>(`/analysis/findings?${query}&driver1=${encodeURIComponent(driverA)}&driver2=${encodeURIComponent(driverB)}`, Boolean(event && session && driverA && driverB));
 
   useEffect(() => {
     const list = schedule.data?.events ?? [];
@@ -99,7 +105,7 @@ export default function Workspace() {
       </div>
       {schedule.error && <div className="pw-panel-body"><div className="pw-empty">Schedule unavailable: {schedule.error}</div></div>}
       <div className="pw-grid" data-view={mobileView}>
-        <Panel area="track" hideOn="timing" label="Track map" meta={meta(driverA && driverB ? `${driverA} / ${driverB}` : 'select two drivers')} evidence="measured" bodyClass="flush">
+        <Panel area="track" hideOn={['timing']} label="Track map" meta={meta(driverA && driverB ? `${driverA} / ${driverB}` : 'select two drivers')} evidence="measured" bodyClass="flush">
           <div style={{ padding: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
             <TrackMapPanel track={track.data as never} driverA={driverA} driverB={driverB}/>
             <div className="pw-ticker" aria-label="Race control messages">
@@ -115,25 +121,45 @@ export default function Workspace() {
           </div>
         </Panel>
 
-        <Panel area="tower" hideOn="track" label="Timing tower"
+        <Panel area="tower" hideOn={['track']} label="Timing tower"
           meta={<>{laps.data?.gap_basis === 'cumulative_lap_time' ? 'gap: cumulative lap time' : 'gap: best-lap delta'} · click a row to select A/B</>}
           evidence="measured" bodyClass="flush">
           <TimingTower laps={laps.data} driverA={driverA} driverB={driverB} onPick={pickDriver}/>
         </Panel>
 
-        <Panel area="gantt" hideOn="track" label="Tyre stints"
+        <Panel area="gantt" hideOn={['track']} label="Tyre stints"
           meta={<>{tyres.data?.stints?.length ?? 0} stints · {tyres.data?.fuel_correction_seconds_per_lap ?? 0.03} s/lap fuel assumption</>}
           evidence="measured">
           <StintGantt tyres={tyres.data} selected={stint} onSelect={setStint} drivers={[driverA, driverB].filter(Boolean)}/>
         </Panel>
 
-        <Panel area="trace" hideOn="timing" label="Telemetry trace"
+        <Panel area="trace" hideOn={['timing']} label="Telemetry trace"
           meta={driverA && driverB ? `${driverA} vs ${driverB} · distance-normalised` : 'select two drivers'} evidence="measured">
           <TelemetryTrace comparison={comparison.data}/>
         </Panel>
 
-        <Panel area="replay" hideOn="timing" label="Simulated live replay" meta={<span>WebSocket · replay of {event || '—'} {session ? `· ${session}` : ''}</span>} evidence="measured">
+        <Panel area="replay" hideOn={['timing']} label="Simulated live replay" meta={<span>WebSocket · replay of {event || '—'} {session ? `· ${session}` : ''}</span>} evidence="measured">
           <ReplayStrip year={year} event={event} session={session} onState={setReplayState}/>
+        </Panel>
+
+        <Panel area="gap" hideOn={['timing', 'track']} label="Gap attribution" evidence="measured"
+          meta={<span>official vs explained {driverA && driverB ? `· ${driverA}/${driverB}` : ''}</span>}>
+          <GapAttributionPanel findings={findings.data} error={findings.error}/>
+        </Panel>
+
+        <Panel area="tyres" hideOn={['timing', 'track']} label="Tyre degradation" evidence="statistical"
+          meta={<span>slope + CI · fuel sweep 0.02/0.03/0.04/0.06</span>}>
+          <TyreDegradationPanel findings={findings.data} error={findings.error} selected={stint}/>
+        </Panel>
+
+        <Panel area="strat" hideOn={['timing', 'track']} label="Pit strategy matrix" evidence="modeled"
+          meta={<span>fixed pit loss · traffic/undercuts not modelled</span>}>
+          <StrategyMatrixPanel findings={findings.data} error={findings.error}/>
+        </Panel>
+
+        <Panel area="quality" hideOn={['timing', 'track']} label="Data quality" evidence="statistical"
+          meta={<span>excluded samples · provenance · limitations</span>}>
+          <DataQualityDrawer findings={findings.data} error={findings.error} lapsMeta={{ demo: laps.data?.session?.demo_mode, samples: laps.data?.weather?.samples }}/>
         </Panel>
       </div>
       <footer className="pw-footer">

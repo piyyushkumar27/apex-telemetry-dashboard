@@ -9,11 +9,11 @@ export default function Panel({label,meta,evidence,children,area,hideOn,bodyClas
   evidence?:EvidenceKind;
   children:ReactNode;
   area?:string;
-  hideOn?:'timing'|'track'|'analysis';
+  hideOn?:('timing'|'track'|'analysis')[];
   bodyClass?:string;
 }) {
   return (
-    <section className={`pw-panel ${area?`pw-area-${area}`:''} ${hideOn?`pw-hide-${hideOn}`:''}`}>
+    <section className={`pw-panel ${area?`pw-area-${area}`:''} ${(hideOn??[]).map((view)=>`pw-hide-${view}`).join(' ')}`} data-area={area}>
       <header className="pw-panel-head">
         <h2 className="pw-panel-label">{label}</h2>
         <div className="pw-panel-meta">{meta}{evidence&&<EvidenceBadge kind={evidence}/>}</div>
