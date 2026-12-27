@@ -8,19 +8,19 @@ const pct=(x:any)=>Number.isFinite(Number(x))?`${(Number(x)*100).toFixed(1)}%`:'
 const time=(x:any)=>Number.isFinite(Number(x))?`${Number(x)>=0?'+':''}${Number(x).toFixed(3)} s`:'—';
 function ExportLinks({year,event,session,driver1,driver2}:{year:number;event:string;session:string;driver1:string;driver2:string}){const base=`/api/analysis/findings/export?year=${year}&event=${encodeURIComponent(event)}&session=${encodeURIComponent(session)}&driver1=${encodeURIComponent(driver1)}&driver2=${encodeURIComponent(driver2)}`;return <div className="findings-exports"><a className="toolbar-btn" href={`${base}&format=md`}>↓ Markdown</a><a className="toolbar-btn" href={`${base}&format=pdf`}>↓ PDF</a></div>}
 function PhaseSummary({q}:{q:any}){const phases=q?.phases||[];const sensitivity=q?.sensitivity;return <><div className="comparison-grid"><div><b>Net signed contributions</b><p>Shares divide each phase's signed delta by the net segment gap. Negative shares offset positive contributions; this is not a share of total time lost.</p>{phases.map((p:any)=><p key={p.phase}>{p.phase}: {time(p.delta_s)} · signed {num(p.share_of_net_signed_gap_pct,1)}% · absolute {num(p.share_of_absolute_segment_gap_pct,1)}%</p>)}</div><div><b>Segment-count sensitivity</b><p>{sensitivity?.stable?'Largest absolute phase is stable':'Largest absolute phase changes with segment count'} at 15, 25 and 40 bins. This tests binning sensitivity, not lap-to-lap uncertainty.</p>{(sensitivity?.segment_counts||[]).map((x:any)=><p key={x.segments}>{x.segments} segments: largest phase {x.largest_phase||'unavailable'} · net {time(x.net_gap_s)}</p>)}</div></div></>}
-function Waterfall({q}:{q:any}){
+export function Waterfall({q}:{q:any}){
  if(!q?.available)return <div className="findings-empty">{q?.reason||'No qualifying attribution is available.'}</div>;
  const max=Math.max(.02,...q.segments.map((x:any)=>Math.abs(x.delta_s)));
  return <div><div className="findings-chart-head"><span>Equal-distance segment · Δ time</span><span>Positive = {q.driver1} lost</span></div><div className="waterfall-list">{q.segments.map((s:any)=><div className="waterfall-row" key={s.segment}><span className="waterfall-label">S{s.segment}</span><div className="waterfall-track"><span className="waterfall-zero"/><i className={`waterfall-bar phase-${s.phase}`} style={{left:s.delta_s<0?`${50-Math.abs(s.delta_s)/max*46}%`:'50%',width:`${Math.min(46,Math.abs(s.delta_s)/max*46)}%`}}/></div><b className="mono">{time(s.delta_s)}</b><small>{s.phase}</small></div>)}</div></div>;
 }
-function SlopeChart({tyres}:{tyres:any}) {
+export function SlopeChart({tyres}:{tyres:any}) {
  const all=tyres?.stints||[],rows=all.filter((r:any)=>!r.confounded_negative_slope),flagged=all.filter((r:any)=>r.confounded_negative_slope);
  if(!rows.length&&!flagged.length)return <div className="findings-empty">No stints met the {tyres?.minimum_laps_per_stint||12}-lap minimum.</div>;
  const lo=Math.min(0,...rows.map((r:any)=>r.ci95_low)),hi=Math.max(0,...rows.map((r:any)=>r.ci95_high)),span=hi-lo||1;
  const pos=(x:number)=>`${(x-lo)/span*100}%`;
  return <div>{rows.length>0&&<><div className="findings-chart-head"><span>Candidate degradation slopes · s/lap · 95% t interval</span><span>Zero line = no estimated degradation</span></div><div className="slope-chart">{rows.map((r:any,i:number)=><div className="slope-row" key={`${r.driver}-${r.stint}-${i}`}><span className="slope-name">{r.driver} · {r.compound}</span><div className="slope-axis"><i className="slope-zero" style={{left:pos(0)}}/><i className="slope-ci" style={{left:pos(r.ci95_low),width:`${Math.max(1,(r.ci95_high-r.ci95_low)/span*100)}%`}}/><b className="slope-point" style={{left:pos(r.slope_s_per_lap)}}/></div><span className="mono slope-estimate">{num(r.slope_s_per_lap,4)} · n={r.laps}</span><small className="slope-detail">SE {num(r.standard_error,5)} · 95% CI [{num(r.ci95_low,5)}, {num(r.ci95_high,5)}] · R² {num(r.r_squared,3)} · {r.laps} laps</small></div>)}</div></>}{flagged.length>0&&<div className="findings-caveat"><b>Not reported as degradation:</b> {flagged.length} negative-slope stints. Their estimates are likely confounded by track evolution, fuel and pace management. {flagged.map((r:any)=><span key={`${r.driver}-${r.stint}`}>{r.driver} stint {r.stint} ({r.compound}, n={r.laps}): slope {num(r.slope_s_per_lap,4)} s/lap. </span>)}</div>}</div>;
 }
-function FuelSensitivityChart({tyres}:{tyres:any}) {
+export function FuelSensitivityChart({tyres}:{tyres:any}) {
  /* Reads the sweep the backend already computes (0.02/0.03/0.04/0.06 s per age-lap).
   * Nothing is refitted here: every point is an existing per-stint slope. */
  const sweep=(tyres?.fuel_sensitivity||[]).filter((x:any)=>x&&Number.isFinite(Number(x.fuel_burn_benefit_s_per_lap)));
@@ -48,7 +48,7 @@ function FuelSensitivityChart({tyres}:{tyres:any}) {
   </div>})}</div>
  <p className="findings-caveat"><b>Fragile results</b> {flips} of {rows.length} stints flip sign across the sweep and {ciShifts} change whether their 95% interval excludes zero. Those rows are flagged above rather than dropped, and the 0.030 s/age-lap headline numbers are unchanged by this view.</p></div>;
 }
-function ResidualBreakdown({q}:{q:any}){
+export function ResidualBreakdown({q}:{q:any}){
  /* Residual is reported, never absorbed: segments keep their signs and the
   * leftover between official lap-time gap and explained segments is its own block. */
  if(!q?.available)return null;
