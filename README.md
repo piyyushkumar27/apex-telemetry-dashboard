@@ -10,13 +10,13 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle. T
 ## Screenshots
 
 ![Lap comparison: compact driver comparison cards above speed, throttle and brake traces for two drivers](docs/screenshots/lap-compare.png)
-*Lap comparison — compact driver comparison cards (crest, code, team, lap time and signed delta) above the telemetry traces.*
+*Lap comparison — compact driver comparison cards (crest, code, team, lap time and signed delta) above the speed, throttle and brake traces, with the track map alongside.*
 
 ![Race Engineer replay: synchronized traces with the track map showing both cars](docs/screenshots/replay-map.png)
 *Race Engineer replay — synchronized traces on one timeline, with the track map showing both cars at the playhead.*
 
-![Analysis: gap attribution residual, tyre degradation and fuel sensitivity](docs/screenshots/analysis.png)
-*Analysis — gap attribution with its residual, plus tyre degradation and the fuel-sensitivity sweep.*
+![Analysis: tyre degradation per driver and compound with the fuel-correction assumption stated](docs/screenshots/analysis.png)
+*Analysis — tyre degradation per driver and compound, with the 0.03 s/lap fuel-correction assumption surfaced next to the slopes rather than hidden.*
 
 ## What it does
 
