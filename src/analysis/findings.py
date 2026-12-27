@@ -270,7 +270,13 @@ def tyre_degradation(laps:pd.DataFrame,drivers:dict[str,dict]|None=None,*,driver
         for fit in sens:
             if not fit["confounded_negative_slope"]:groups[fit["compound"]].append(fit["slope_s_per_lap"])
         cmp=compare_groups(groups)
-        fuel_sensitivity.append({"fuel_burn_benefit_s_per_lap":correction,"comparison":cmp})
+        # Same sweep, same fits: surface the per-stint slopes so the UI can show
+        # how far each estimate moves with the fuel assumption. Read-only view of
+        # values already computed above; no extra fitting or thresholds.
+        fuel_sensitivity.append({"fuel_burn_benefit_s_per_lap":correction,"comparison":cmp,
+            "stints":[{"driver":fit["driver"],"stint":fit["stint"],"compound":fit["compound"],"laps":fit["laps"],
+                       "slope_s_per_lap":fit["slope_s_per_lap"],"ci95_low":fit["ci95_low"],"ci95_high":fit["ci95_high"],
+                       "confounded_negative_slope":fit["confounded_negative_slope"]} for fit in sens]})
     control=_track_evolution_control(laps)
     return {"available":bool(fits),"method":"OLS per driver/stint, 12 clean-lap minimum, t-based 95% slope CI; negative estimates tagged likely confounded and excluded from degradation comparisons; stint-level percentile bootstrap (2,000 resamples).","fuel_burn_benefit_s_per_lap":FUEL_BURN_BENEFIT_S_PER_LAP,"fuel_sensitivity":fuel_sensitivity,"track_evolution_control":control,"minimum_laps_per_stint":MIN_STINT_LAPS,"stints":fits,"candidate_degradation_stints":len(candidate_fits),"negative_slope_stints":[r for r in fits if r["confounded_negative_slope"]],"compounds":comp_summary,"compound_comparison":comp_comparison,"team_comparison":team_comparison,"excluded":exclusions,"sample_laps_used":sum(r["laps"] for r in candidate_fits),"minimum_conclusive_group_stints":MIN_STINTS_PER_GROUP}
 

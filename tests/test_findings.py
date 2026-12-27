@@ -128,3 +128,18 @@ def test_report_exports_include_assumptions_and_pdf_header():
     assert "Data and assumptions" in md and "1 / 9" in md and "no clear conclusion" in md
     pdf=minimal_pdf(md)
     assert pdf.startswith(b"%PDF-1.4") and pdf.endswith(b"%%EOF")
+
+
+def test_fuel_sensitivity_exposes_per_stint_slopes_without_changing_headline():
+    """The sweep is a read-only view of the same fits: 0.030 must equal the headline slope."""
+    drivers={f"S{i}":{"team":"Team A"} for i in range(3)}|{f"M{i}":{"team":"Team B"} for i in range(3)}
+    result=tyre_degradation(_synthetic_laps(),drivers,driver1="S0",driver2="M0")
+    sweep=result["fuel_sensitivity"]
+    assert [round(x["fuel_burn_benefit_s_per_lap"],3) for x in sweep]==[0.02,0.03,0.04,0.06]
+    assert all(len(x["stints"])==len(result["stints"]) for x in sweep)
+    assert all({"slope_s_per_lap","ci95_low","ci95_high","confounded_negative_slope"}<=set(s) for s in sweep[0]["stints"])
+    default=next(x for x in sweep if abs(x["fuel_burn_benefit_s_per_lap"]-FUEL_BURN_BENEFIT_S_PER_LAP)<1e-12)
+    at_default={(s["driver"],s["stint"]):s["slope_s_per_lap"] for s in default["stints"]}
+    for fit in result["stints"]:
+        assert abs(at_default[(fit["driver"],fit["stint"])]-fit["slope_s_per_lap"])<1e-12
+    assert result["fuel_burn_benefit_s_per_lap"]==FUEL_BURN_BENEFIT_S_PER_LAP
