@@ -418,3 +418,12 @@ h1, h2, h3 {
     transition: none !important;
   }
 }
+
+/* Evidence-class badge: shared by the findings panels and the live replay panel.
+ * Colour lives in one place (EvidenceBadge.tsx supplies data-evidence). */
+.evidence-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg-1);color:var(--text-2);font:600 11px/1.15 var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:help}
+.evidence-badge>i{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.evidence-badge[data-evidence="measured"]{border-color:color-mix(in srgb,#58a6ff 45%,transparent);color:#9cc7ff}
+.evidence-badge[data-evidence="statistical"]{border-color:color-mix(in srgb,#3dd598 45%,transparent);color:#8ee7bd}
+.evidence-badge[data-evidence="modeled"]{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent-hi)}
+.findings-section>header .evidence-badge{margin-left:auto}
