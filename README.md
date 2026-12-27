@@ -9,8 +9,6 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle, s
 
 ## Screenshots
 
-Studio captures are pending: the sandbox this branch was built in has no browser binary (Chromium cannot start without `libnss3`/`libnspr4`) and no route to `api.openf1.org`, so only the demo session can render. With a warmed backend and a local Chrome, `cd web && npm run shots` writes 1600px captures of the overview, the telemetry + residual band, the timing tower and the gantt into `docs/screenshots/`. The images below are from the previous tabbed layout.
-
 ![Lap comparison: synchronised speed, throttle and brake traces for two drivers](docs/screenshots/final_hero_1440.png)
 ![Gap attribution: faster-driver segments on the track map](docs/screenshots/final_track_1440.png)
 ![Multi-driver pace: median lap pace ranked across the selected session](docs/screenshots/final_analysis_1440.png)
@@ -24,7 +22,6 @@ Studio captures are pending: the sandbox this branch was built in has no browser
 - **Residual display** — qualifying attribution shows official gap, explained segments and the unexplained residual as its own block, with the residual as a share of the official gap.
 - **Evidence labels** — every analysis panel is stamped Measured, Statistical test or Modeled, so the class of claim is visible before the number.
 - **Simulated live mode** — replays a historical session over WebSocket. Labelled SIMULATED LIVE in the UI; not real-time F1 data.
-- **Telemetry Studio** — the root route is one scrollable studio instead of nine tabs: a sticky session/driver/lap bar with real weather values, a telemetry hero with crosshair readout, gap attribution with a separate residual block, track map, stint gantt, degradation, strategy, replay and a full-field timing tower, then a pinned data-quality footer. The tower reads a new read-only `GET /laps` endpoint whose `gap_basis` states whether gaps are cumulative lap time or best-lap deltas; missing sectors, weather or corner data render as `n/a`.
 
 ## Stack
 
