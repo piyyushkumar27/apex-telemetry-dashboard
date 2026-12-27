@@ -9,14 +9,14 @@ The backend runs on a free Render instance that sleeps after ~15 minutes idle. T
 
 ## Screenshots
 
-![Lap comparison: compact driver comparison cards above speed, throttle and brake traces for two drivers](docs/screenshots/lap-compare.png)
-*Lap comparison — compact driver comparison cards (crest, code, team, lap time and signed delta) above the speed, throttle and brake traces, with the track map alongside.*
+![Lap comparison](docs/screenshots/lap-compare.png)
+*Lap comparison — head-to-head cards with crest, number, team, lap time and signed delta, the fastest-lap cards, and the speed, throttle and brake traces aligned on lap distance.*
 
-![Race Engineer replay: synchronized traces with the track map showing both cars](docs/screenshots/replay-map.png)
-*Race Engineer replay — synchronized traces on one timeline, with the track map showing both cars at the playhead.*
+![Race Engineer replay](docs/screenshots/replay-map.png)
+*Race Engineer replay — HUD readouts and synchronized traces for both cars, with the track map showing the VER and LEC markers separated at the playhead.*
 
-![Analysis: tyre degradation per driver and compound with the fuel-correction assumption stated](docs/screenshots/analysis.png)
-*Analysis — tyre degradation per driver and compound, with the 0.03 s/lap fuel-correction assumption surfaced next to the slopes rather than hidden.*
+![Analysis](docs/screenshots/analysis.png)
+*Analysis — stint strategy per driver and compound, degradation regressions with the slope table, and the 0.03 s/lap fuel-correction assumption stated next to the numbers.*
 
 ## What it does
 
